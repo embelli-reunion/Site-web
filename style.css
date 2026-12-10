@@ -1,0 +1,575 @@
+/* ==========================================================================
+   EMBELLI'RÉUNION — FEUILLE DE STYLE THÉMATISABLE (SAISONS & AMBIANCES)
+   Changez simplement l'attribut data-season sur <html> ("default", "cyclone", "endemic")
+   ou ajustez les variables CSS ci-dessous.
+   ========================================================================== */
+
+:root {
+  /* Thème par défaut : Épuré, Nature claire & Contrastes Noir/Blanc */
+  --bg-page: #fafaf7;
+  --bg-surface: #ffffff;
+  --bg-alt: #f1f4ef;
+  --text-main: #141715;
+  --text-muted: #4b554e;
+  --accent: #2d5a3c;       /* Vert forêt réunionnais */
+  --accent-hover: #21442d;
+  --accent-soft: #e3ede6;
+  --border: #dce2dc;
+  --badge-alert-bg: #fdf1ed;
+  --badge-alert-text: #9c3818;
+  --shadow: 0 10px 30px rgba(20, 23, 21, 0.06);
+  --radius: 14px;
+}
+
+/* Ambiance Saison Cyclonique (Novembre - Avril) */
+html[data-season="cyclone"] {
+  --bg-page: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-alt: #e7ecf1;
+  --text-main: #111822;
+  --text-muted: #425264;
+  --accent: #b84a14;       /* Orange alerte prévention cyclonique */
+  --accent-hover: #94390d;
+  --accent-soft: #fbeae2;
+  --border: #cfd8e2;
+}
+
+/* Ambiance Flore Endémique & Patrimoine Péi */
+html[data-season="endemic"] {
+  --bg-page: #fbf9f5;
+  --bg-surface: #ffffff;
+  --bg-alt: #f3ede2;
+  --text-main: #1c1915;
+  --text-muted: #5a5246;
+  --accent: #6b4e2e;       /* Brun bois de natte / terre volcanique */
+  --accent-hover: #4f3921;
+  --accent-soft: #efe6d8;
+  --border: #e2d8c8;
+}
+
+/* Reset & Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  width: min(1140px, 92%);
+  margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  margin-top: 0;
+  letter-spacing: -0.02em;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Bandeau saisonnier */
+.season-banner {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.65rem 0;
+  font-size: 0.9rem;
+}
+.season-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.season-banner p { margin: 0; }
+.season-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.btn-mini {
+  background: #ffffff;
+  color: var(--text-main);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 250, 247, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-main);
+  font-size: 1.2rem;
+}
+.brand:hover { text-decoration: none; }
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  flex-wrap: wrap;
+}
+.main-nav a {
+  color: var(--text-main);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.main-nav .nav-cta {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+}
+.main-nav .nav-cta:hover {
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+/* Sélecteur de thème saisonnier */
+.theme-switcher {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--bg-alt);
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.theme-btn {
+  border: none;
+  background: transparent;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.theme-btn.active {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Hero & Animation Noir et Blanc */
+.hero {
+  padding: 4rem 0 3.5rem;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 3rem;
+}
+.eyebrow {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin-bottom: 1.1rem;
+}
+.hero-lead {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+.btn-outline {
+  background: var(--bg-surface);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+.btn-outline:hover {
+  border-color: var(--text-main);
+  text-decoration: none;
+}
+.btn-full { width: 100%; }
+
+.hero-trust {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+}
+
+.hero-visual {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+#climber-svg {
+  width: 100%;
+  max-height: 440px;
+  display: block;
+  margin: 0 auto;
+}
+.visual-caption {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Sections */
+.section { padding: 4.5rem 0; }
+.section-alt { background: var(--bg-alt); }
+.section-head {
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+}
+.section-tag {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.section-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 0.6rem; }
+.section-head p { color: var(--text-muted); margin: 0; }
+
+/* Cartes Prestations */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+.card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+.card-detail { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0; }
+
+/* Encyclopédie Péi */
+.wiki-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+.wiki-tab {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.wiki-tab.active {
+  background: var(--text-main);
+  color: #ffffff;
+  border-color: var(--text-main);
+}
+.wiki-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.wiki-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.wiki-card[hidden] { display: none; }
+.wiki-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+.badge-alert { background: var(--badge-alert-bg); color: var(--badge-alert-text); }
+.badge-eco { background: var(--accent-soft); color: var(--accent); }
+.badge-endemic { background: #eee8f6; color: #4c2d73; }
+.wiki-card p { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+
+/* Partenariat Réseau La Kour */
+.partner-box {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.partner-highlights {
+  display: grid;
+  gap: 1rem;
+}
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+}
+.stat-card strong { display: block; font-size: 1.15rem; color: var(--accent); }
+.stat-card span { font-size: 0.9rem; color: var(--text-muted); }
+
+/* Booking & Planning */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.booking-calendar-card, .booking-form-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.admin-link {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.calendar-sub, .form-sub { font-size: 0.9rem; color: var(--text-muted); }
+
+.slots-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+.slot-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-page);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.slot-btn:hover { border-color: var(--accent); }
+.slot-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.slot-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-surface);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.remote-quote-tip {
+  background: var(--bg-alt);
+  padding: 0.9rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.selected-slot-banner {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.9rem;
+}
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.form-group input, .form-group select, .form-group textarea {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--bg-page);
+}
+.checkbox-label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+  cursor: pointer;
+}
+.form-feedback {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Panneau Privé Drag & Drop */
+.admin-panel {
+  margin-top: 2.5rem;
+  background: var(--bg-surface);
+  border: 2px solid var(--text-main);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.admin-controls input, .admin-controls select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.kanban-col {
+  background: var(--bg-alt);
+  border-radius: 10px;
+  padding: 1rem;
+  min-height: 240px;
+}
+.kanban-list {
+  display: grid;
+  gap: 0.6rem;
+  min-height: 170px;
+}
+.kanban-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: grab;
+  font-size: 0.86rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+.kanban-item:active { cursor: grabbing; }
+.kanban-item strong { display: block; }
+.kanban-item small { color: var(--text-muted); display: block; }
+
+/* Footer */
+.site-footer {
+  background: var(--text-main);
+  color: #f4f4f0;
+  padding: 3rem 0;
+  font-size: 0.92rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+.site-footer a { color: #c7e2cf; }
+
+@media (max-width: 860px) {
+  .hero-grid, .partner-box, .booking-layout, .kanban-board {
+    grid-template-columns: 1fr;
+  }
+  .form-row { grid-template-columns: 1fr; }
+}
