@@ -1,11 +1,12 @@
 /* ==========================================================================
-   EMBELLI'RÉUNION — FEUILLE DE STYLE THÉMATISABLE (SAISONS & AMBIANCES)
-   Changez simplement l'attribut data-season sur <html> ("default", "cyclone", "endemic")
-   ou ajustez les variables CSS ci-dessous.
+   EMBELLI'RÉUNION — FEUILLE DE STYLE
+   Le design repose entièrement sur les variables ci-dessous :
+   pour changer couleurs, polices ou arrondis, ne modifiez que :root
+   (et les blocs data-season pour les ambiances).
    ========================================================================== */
 
 :root {
-  /* Thème par défaut : Épuré, Nature claire & Contrastes Noir/Blanc */
+  /* Thème par défaut : Épuré, nature claire, contraste doux */
   --bg-page: #fafaf7;
   --bg-surface: #ffffff;
   --bg-alt: #f1f4ef;
@@ -17,8 +18,13 @@
   --border: #dce2dc;
   --badge-alert-bg: #fdf1ed;
   --badge-alert-text: #9c3818;
-  --shadow: 0 10px 30px rgba(20, 23, 21, 0.06);
-  --radius: 14px;
+  --shadow: 0 10px 30px rgba(20, 23, 21, 0.07);
+  --radius: 16px;
+
+  /* Polices : titres légèrement cursive (Comic Neue, héritière de Comic Sans),
+     texte courant lisible (Nunito). Pour tout changer : modifier ces 2 lignes. */
+  --font-heading: "Comic Neue", "Comic Sans MS", cursive;
+  --font-body: "Nunito", -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* Ambiance Saison Cyclonique (Novembre - Avril) */
@@ -52,22 +58,23 @@ html[data-season="endemic"] {
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-family: var(--font-body);
   background-color: var(--bg-page);
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: 1.65;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
-  width: min(1140px, 92%);
+  width: min(1080px, 92%);
   margin: 0 auto;
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.2;
+  font-family: var(--font-heading);
+  line-height: 1.25;
   margin-top: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -109,7 +116,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 250, 247, 0.92);
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -126,7 +133,8 @@ a:hover { text-decoration: underline; }
   align-items: center;
   gap: 0.5rem;
   color: var(--text-main);
-  font-size: 1.2rem;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
 }
 .brand:hover { text-decoration: none; }
 .main-nav {
@@ -137,7 +145,7 @@ a:hover { text-decoration: underline; }
 }
 .main-nav a {
   color: var(--text-main);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.95rem;
 }
 .main-nav .nav-cta {
@@ -168,21 +176,22 @@ a:hover { text-decoration: underline; }
   font-size: 0.78rem;
   cursor: pointer;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
+  font-family: var(--font-body);
 }
 .theme-btn.active {
   background: var(--bg-surface);
   color: var(--text-main);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-/* Hero & Animation Noir et Blanc */
+/* Hero */
 .hero {
-  padding: 4rem 0 3.5rem;
+  padding: 4.5rem 0 4rem;
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: 3rem;
 }
@@ -197,7 +206,7 @@ a:hover { text-decoration: underline; }
   margin-bottom: 1rem;
 }
 .hero h1 {
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
   margin-bottom: 1.1rem;
 }
 .hero-lead {
@@ -209,7 +218,7 @@ a:hover { text-decoration: underline; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 .btn {
   display: inline-flex;
@@ -217,8 +226,9 @@ a:hover { text-decoration: underline; }
   justify-content: center;
   padding: 0.8rem 1.4rem;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
+  font-family: var(--font-body);
   cursor: pointer;
   border: 1.5px solid transparent;
   transition: all 0.2s ease;
@@ -230,6 +240,7 @@ a:hover { text-decoration: underline; }
 .btn-primary:hover {
   background: var(--accent-hover);
   text-decoration: none;
+  transform: translateY(-1px);
 }
 .btn-outline {
   background: var(--bg-surface);
@@ -240,7 +251,6 @@ a:hover { text-decoration: underline; }
   border-color: var(--text-main);
   text-decoration: none;
 }
-.btn-full { width: 100%; }
 
 .hero-trust {
   list-style: none;
@@ -254,26 +264,47 @@ a:hover { text-decoration: underline; }
   padding-left: 1rem;
 }
 
-.hero-visual {
-  background: var(--bg-surface);
+/* Cadres photo (hero & galerie) — remplacer le contenu par vos <img> */
+.photo-frame {
+  margin: 0;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 1.25rem;
-  box-shadow: var(--shadow);
-  text-align: center;
+  background:
+    linear-gradient(135deg, var(--accent-soft), var(--bg-alt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
-#climber-svg {
+.photo-frame img {
   width: 100%;
-  max-height: 440px;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  margin: 0 auto;
+  transition: transform 0.35s ease;
 }
-.visual-caption {
-  margin-top: 0.5rem;
-  font-size: 0.82rem;
+.photo-frame:hover img { transform: scale(1.04); }
+.photo-placeholder {
   color: var(--text-muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
+.hero-visual .hero-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  box-shadow: var(--shadow);
+}
+
+/* Galerie */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.gallery-item {
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow);
 }
 
 /* Sections */
@@ -292,7 +323,7 @@ a:hover { text-decoration: underline; }
   display: block;
   margin-bottom: 0.4rem;
 }
-.section-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 0.6rem; }
+.section-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); margin-bottom: 0.6rem; }
 .section-head p { color: var(--text-muted); margin: 0; }
 
 /* Cartes Prestations */
@@ -326,6 +357,7 @@ a:hover { text-decoration: underline; }
   cursor: pointer;
   font-weight: 600;
   font-size: 0.88rem;
+  font-family: var(--font-body);
   color: var(--text-muted);
 }
 .wiki-tab.active {
@@ -358,7 +390,7 @@ a:hover { text-decoration: underline; }
 .badge-endemic { background: #eee8f6; color: #4c2d73; }
 .wiki-card p { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 0.5rem; }
 
-/* Partenariat Réseau La Kour */
+/* Partenariat */
 .partner-box {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -378,86 +410,15 @@ a:hover { text-decoration: underline; }
 .stat-card strong { display: block; font-size: 1.15rem; color: var(--accent); }
 .stat-card span { font-size: 0.9rem; color: var(--text-muted); }
 
-/* Booking & Planning */
-.booking-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 2rem;
-  align-items: start;
-}
-.booking-calendar-card, .booking-form-card {
+/* Formulaire de devis */
+.devis-container { max-width: 760px; }
+.booking-form-card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.75rem;
+  padding: 2rem;
   box-shadow: var(--shadow);
 }
-.calendar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-.admin-link {
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.3rem 0.6rem;
-  font-size: 0.78rem;
-  cursor: pointer;
-  color: var(--text-muted);
-}
-.calendar-sub, .form-sub { font-size: 0.9rem; color: var(--text-muted); }
-
-.slots-grid {
-  display: grid;
-  gap: 0.75rem;
-  margin: 1.25rem 0;
-}
-.slot-btn {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  text-align: left;
-  padding: 0.9rem 1rem;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: var(--bg-page);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.slot-btn:hover { border-color: var(--accent); }
-.slot-btn.selected {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-.slot-tag {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--bg-surface);
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-}
-
-.remote-quote-tip {
-  background: var(--bg-alt);
-  padding: 0.9rem;
-  border-radius: 10px;
-  font-size: 0.88rem;
-}
-
-.selected-slot-banner {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-  padding: 0.7rem 0.9rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-}
-
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -470,94 +431,51 @@ a:hover { text-decoration: underline; }
 }
 .form-group label {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 0.3rem;
 }
 .form-group input, .form-group select, .form-group textarea {
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  font-family: inherit;
+  border-radius: 10px;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   background: var(--bg-page);
+  color: var(--text-main);
 }
-.checkbox-label {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  margin-bottom: 1.1rem;
-  cursor: pointer;
-}
-.constraints-grid .checkbox-label { margin-bottom: 0.4rem; }
 .constraints-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.1rem 1.2rem;
 }
+.constraints-grid .checkbox-label { margin-bottom: 0.4rem; }
+.checkbox-label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.photo-note {
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
 .form-feedback {
   margin-top: 0.8rem;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
+  min-height: 1.2em;
 }
-
-/* Panneau Privé Drag & Drop */
-.admin-panel {
-  margin-top: 2.5rem;
-  background: var(--bg-surface);
-  border: 2px solid var(--text-main);
-  border-radius: var(--radius);
-  padding: 1.75rem;
-}
-.admin-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-.admin-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
-}
-.admin-controls input, .admin-controls select {
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.kanban-board {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-.kanban-col {
-  background: var(--bg-alt);
-  border-radius: 10px;
-  padding: 1rem;
-  min-height: 240px;
-}
-.kanban-list {
-  display: grid;
-  gap: 0.6rem;
-  min-height: 170px;
-}
-.kanban-item {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.75rem;
-  cursor: grab;
-  font-size: 0.86rem;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
-}
-.kanban-item:active { cursor: grabbing; }
-.kanban-item strong { display: block; }
-.kanban-item small { color: var(--text-muted); display: block; }
 
 /* Footer */
 .site-footer {
@@ -574,8 +492,8 @@ a:hover { text-decoration: underline; }
 .site-footer a { color: #c7e2cf; }
 
 @media (max-width: 860px) {
-  .hero-grid, .partner-box, .booking-layout, .kanban-board {
+  .hero-grid, .partner-box, .gallery-grid, .form-row, .constraints-grid {
     grid-template-columns: 1fr;
   }
-  .form-row, .constraints-grid { grid-template-columns: 1fr; }
+  .form-actions .btn { width: 100%; }
 }

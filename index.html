@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Embelli'Réunion | Arboriste Grimpeur Diplômé — Sainte-Marie, Saint-Denis, Sainte-Suzanne</title>
   <meta name="description" content="Arboriste grimpeur diplômé à Beauséjour Sainte-Marie. Élagage raisonné, taille de palmiers et fruitiers, interventions silencieuses sur batterie à La Réunion (Nord)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Bandeau d'alerte saisonnière (activable via data-season="cyclone" ou depuis le panneau admin) -->
+  <!-- Bandeau d'alerte saisonnière (activé automatiquement en saison cyclonique via data-season="cyclone") -->
   <div id="season-banner" class="season-banner" hidden>
     <div class="container season-banner-inner">
       <span class="season-badge">Saison Cyclonique (Nov. – Avril)</span>
@@ -28,10 +31,10 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="#prestations">Prestations</a>
         <a href="#encyclopedie">Encyclopédie Péi</a>
-        <a href="#engagements">Engagements & Partenaires</a>
-        <a href="#devis" class="nav-cta">Prendre RDV Devis</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#devis" class="nav-cta">Demander un devis</a>
       </nav>
-      <div class="theme-switcher" title="Prévisualiser les ambiances saisonnières CSS">
+      <div class="theme-switcher" title="Ambiances saisonnières">
         <button type="button" class="theme-btn active" data-set-theme="default">☀️ Épuré</button>
         <button type="button" class="theme-btn" data-set-theme="cyclone">🌀 Cyclone</button>
         <button type="button" class="theme-btn" data-set-theme="endemic">🌺 Endémique</button>
@@ -39,111 +42,32 @@
     </div>
   </header>
 
-  <!-- HERO AVEC ANIMATION NOIR & BLANC DE L'ÉLAGUEUR -->
+  <!-- HERO — contact téléphonique en priorité -->
   <section id="accueil" class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="eyebrow">Arboriste grimpeur diplômé • Beauséjour, Sainte-Marie</div>
         <h1>L'élagage raisonné et silencieux au cœur de vos jardins réunionnais.</h1>
         <p class="hero-lead">
-          Je suis <strong>Stéphane Heurtin</strong>. J'interviens sur <strong>Sainte-Marie, Saint-Denis et Sainte-Suzanne</strong> avec du matériel professionnel <strong>100 % à batterie</strong> pour préserver le calme de votre voisinage et la santé de vos arbres.
+          Je suis <strong>Stéphane Heurtin</strong>. J'interviens sur <strong>Sainte-Marie, Saint-Denis et Sainte-Suzanne</strong> avec du matériel professionnel <strong>100 % à batterie</strong>, pour préserver le calme de votre voisinage et la santé de vos arbres.
         </p>
 
         <div class="hero-actions">
-          <a href="#devis" class="btn btn-primary">Réserver un créneau devis gratuit</a>
-          <a href="https://wa.me/262692333946?text=Bonjour%20St%C3%A9phane,%20je%20souhaite%20un%20renseignement%20pour%20un%20%C3%A9lagage." target="_blank" rel="noopener" class="btn btn-outline">
-            Envoyer une photo sur WhatsApp
-          </a>
+          <a href="tel:+262692333946" class="btn btn-primary">📞 0692 333 946</a>
+          <a href="sms:+262692333946" class="btn btn-outline">💬 Envoyer un SMS</a>
         </div>
 
         <ul class="hero-trust">
-          <li><strong>Sécurité absolue :</strong> orientation vers un spécialiste si l'arbre exige des moyens lourds.</li>
-          <li><strong>Zéro nuisance sonore :</strong> taille douce sur batterie, sans fumée ni bruit thermique.</li>
-          <li><strong>Horaires d'intervention :</strong> 9h30 – 15h30 (secteur Nord).</li>
+          <li>En intervention ou en hauteur ? Laissez un message : je rappelle en fin de journée.</li>
+          <li>Taille douce sur batterie : zéro bruit, zéro fumée.</li>
+          <li>Chantiers de 9h30 à 15h30 (secteur Nord).</li>
         </ul>
       </div>
 
-      <!-- Animation vectorielle Noir & Blanc : Élagueur descendant en rappel -->
-      <div class="hero-visual" aria-label="Animation d'un arboriste grimpeur descendant le long d'un arbre">
-        <svg id="climber-svg" viewBox="0 0 420 520" role="img" aria-labelledby="climberTitle">
-          <title id="climberTitle">Arboriste grimpeur descendant en rappel sur corde</title>
-          <defs>
-            <linearGradient id="bgWash" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="currentColor" stop-opacity="0.04" />
-              <stop offset="100%" stop-color="currentColor" stop-opacity="0.01" />
-            </linearGradient>
-          </defs>
-
-          <!-- Halo épuré -->
-          <circle cx="215" cy="255" r="195" fill="url(#bgWash)" />
-
-          <!-- Tronc et branches stylisés en noir & blanc -->
-          <g class="tree-structure" stroke="#141715" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Tronc principal -->
-            <path d="M92,495 C98,380 86,250 105,115 C112,72 128,45 148,25" stroke-width="14" />
-            <path d="M108,495 C112,390 102,265 118,135" stroke-width="4" opacity="0.35" />
-            <!-- Branche haute porteuse (point d'ancrage) -->
-            <path d="M105,120 C165,92 245,86 340,104" stroke-width="11" />
-            <path d="M210,95 C245,68 290,54 335,48" stroke-width="6" />
-            <!-- Branche secondaire gauche -->
-            <path d="M96,245 C65,220 42,208 22,205" stroke-width="7" />
-            <!-- Feuillage minimaliste monochrome -->
-            <g fill="#141715" stroke="none" opacity="0.9">
-              <ellipse cx="325" cy="96" rx="34" ry="14" transform="rotate(-12 325 96)" />
-              <ellipse cx="352" cy="112" rx="26" ry="11" transform="rotate(15 352 112)" />
-              <ellipse cx="315" cy="48" rx="30" ry="12" transform="rotate(-18 315 48)" />
-              <ellipse cx="275" cy="62" rx="24" ry="10" transform="rotate(-25 275 62)" />
-              <ellipse cx="34" cy="198" rx="26" ry="11" transform="rotate(14 34 198)" />
-            </g>
-            <!-- Ligne de sol -->
-            <path d="M35,495 L385,495" stroke-width="3" opacity="0.4" />
-          </g>
-
-          <!-- Corde de rappel (reliée du point d'ancrage au grimpeur) -->
-          <line id="main-rope" x1="255" y1="92" x2="255" y2="260" stroke="#141715" stroke-width="2.5" stroke-dasharray="4 2" />
-          <!-- Brin de corde libre vers le sol -->
-          <path id="tail-rope" d="M255,260 C252,340 264,415 246,492" stroke="#141715" stroke-width="2" fill="none" opacity="0.55" />
-          <!-- Anneau d'ancrage sur la branche -->
-          <circle cx="255" cy="92" r="6" fill="#ffffff" stroke="#141715" stroke-width="3" />
-
-          <!-- Groupe animé : l'arboriste grimpeur -->
-          <g id="climber-figure" transform="translate(0, 0)">
-            <!-- Casque de sécurité -->
-            <path d="M234,218 C234,205 254,205 254,218 Z" fill="#141715" />
-            <line x1="231" y1="218" x2="257" y2="218" stroke="#141715" stroke-width="3" stroke-linecap="round" />
-            <!-- Visière grille -->
-            <path d="M252,218 L256,227 L246,228" fill="none" stroke="#141715" stroke-width="1.8" />
-            <!-- Tête -->
-            <circle cx="244" cy="224" r="6.5" fill="#ffffff" stroke="#141715" stroke-width="2.5" />
-
-            <!-- Buste & Harnais baudrier -->
-            <path d="M242,231 L237,264" stroke="#141715" stroke-width="9" stroke-linecap="round" />
-            <!-- Sangles du harnais en blanc contrasté -->
-            <path d="M238,236 L245,261 M245,236 L236,261" stroke="#ffffff" stroke-width="2" />
-            <!-- Ceinture baudrier + descendeur sur corde -->
-            <rect x="231" y="258" width="16" height="6" rx="2" fill="#141715" />
-            <line x1="247" y1="260" x2="255" y2="260" stroke="#141715" stroke-width="3" />
-            <circle cx="255" cy="260" r="4" fill="#ffffff" stroke="#141715" stroke-width="2.5" />
-
-            <!-- Bras droit tenant la corde / descendeur -->
-            <path d="M243,237 L254,249 L255,260" fill="none" stroke="#141715" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Bras gauche d'équilibre -->
-            <path d="M238,238 L223,252 L216,246" fill="none" stroke="#141715" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-
-            <!-- Jambes en position de descente / appui tronc -->
-            <path d="M238,264 L222,282 L212,302" fill="none" stroke="#141715" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M241,264 L234,288 L228,310" fill="none" stroke="#141715" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-
-            <!-- Chaussures d'élagage -->
-            <path d="M206,302 L216,302" stroke="#141715" stroke-width="5" stroke-linecap="round" />
-            <path d="M222,310 L232,310" stroke="#141715" stroke-width="5" stroke-linecap="round" />
-
-            <!-- Petite scie d'élagage à batterie / à main accrochée au baudrier -->
-            <path d="M231,263 L222,276" stroke="#141715" stroke-width="2.5" stroke-linecap="round" />
-          </g>
-        </svg>
-        <div class="visual-caption">
-          <span>Taille douce • Respect du végétal • Sécurité</span>
+      <!-- Photo : remplacer ce bloc par <img src="photos/hero.jpg" alt="..." class="hero-photo-img" /> quand vous aurez vos photos -->
+      <div class="hero-visual" role="img" aria-label="Photo de chantier d'élagage (à venir)">
+        <div class="photo-frame hero-photo">
+          <span class="photo-placeholder">🌳<br />Photo de chantier à venir</span>
         </div>
       </div>
     </div>
@@ -162,37 +86,57 @@
         <article class="card">
           <div class="card-icon">🥭</div>
           <h3>Arbres fruitiers</h3>
-          <p><strong>Manguiers, letchis, avocatiers, agrumes, jacquiers.</strong></p>
+          <p>Manguiers, letchis, avocatiers, agrumes, jacquiers.</p>
           <p class="card-detail">Taille de fructification et d'aération pour favoriser la lumière, limiter la hauteur de récolte et réduire l'humidité favorable aux parasites.</p>
         </article>
 
         <article class="card">
           <div class="card-icon">🌴</div>
           <h3>Palmiers & Cocotiers</h3>
-          <p><strong>Nettoyage de couronne et mise en sécurité.</strong></p>
+          <p>Nettoyage de couronne et mise en sécurité.</p>
           <p class="card-detail">Retrait des palmes sèches et des régimes (cocos) présentant un risque de chute sur les toitures, véhicules ou passages piétons.</p>
         </article>
 
         <article class="card">
           <div class="card-icon">🌳</div>
           <h3>Arbres ornementaux</h3>
-          <p><strong>Flamboyants, frangipaniers, banians, haies vives.</strong></p>
+          <p>Flamboyants, frangipaniers, banians, haies vives.</p>
           <p class="card-detail">Taille douce respectant le port naturel de l'arbre, dégagement des fils et toitures, réduction de prise au vent avant la saison cyclonique.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ENCYCLOPÉDIE PÉI & PROBLÉMATIQUES DU JARDIN RÉUNIONNAIS -->
-  <section id="encyclopedie" class="section">
+  <!-- GALERIE — remplacer chaque photo-placeholder par <img src="photos/xxx.jpg" alt="..." /> -->
+  <section id="galerie" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Chantiers</span>
+        <h2>Quelques interventions</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="photo-frame gallery-item">
+          <figcaption class="photo-placeholder">Photo à venir</figcaption>
+        </figure>
+        <figure class="photo-frame gallery-item">
+          <figcaption class="photo-placeholder">Photo à venir</figcaption>
+        </figure>
+        <figure class="photo-frame gallery-item">
+          <figcaption class="photo-placeholder">Photo à venir</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENCYCLOPÉDIE PÉI -->
+  <section id="encyclopedie" class="section section-alt">
     <div class="container">
       <div class="section-head">
         <span class="section-tag">Encyclopédie Péi</span>
         <h2>Comprendre et protéger votre jardin à La Réunion</h2>
-        <p>Un arbre bien entretenu, c'est aussi moins de nuisibles et un sol plus vivant. Explorez les fiches pratiques issues de nos observations de terrain.</p>
+        <p>Un arbre bien entretenu, c'est aussi moins de nuisibles et un sol plus vivant.</p>
       </div>
 
-      <!-- Filtres interactifs -->
       <div class="wiki-tabs" role="tablist" aria-label="Catégories de l'encyclopédie">
         <button type="button" class="wiki-tab active" data-filter="all">Tout voir</button>
         <button type="button" class="wiki-tab" data-filter="nuisibles">Nuisibles & Prévention</button>
@@ -201,53 +145,50 @@
       </div>
 
       <div class="wiki-grid" id="wiki-grid">
-        <!-- Fiches Nuisibles -->
         <article class="wiki-card" data-category="nuisibles">
           <span class="wiki-badge badge-alert">Nuisibles</span>
           <h3>Mouches des fruits (mangues, agrumes, goyaves)</h3>
-          <p><strong>Le problème :</strong> Les piqûres font pourrir les fruits avant maturité et favorisent la chute au sol, créant un cycle de reproduction rapide.</p>
-          <p><strong>Le geste arboricole :</strong> Aérer la ramure pour laisser passer le soleil et ramasser systématiquement les fruits tombés au sol (sans les mettre dans un compost froid).</p>
+          <p><strong>Le problème :</strong> les piqûres font pourrir les fruits avant maturité et favorisent la chute au sol, créant un cycle de reproduction rapide.</p>
+          <p><strong>Le geste arboricole :</strong> aérer la ramure pour laisser passer le soleil et ramasser systématiquement les fruits tombés au sol.</p>
         </article>
 
         <article class="wiki-card" data-category="nuisibles">
           <span class="wiki-badge badge-alert">Nuisibles</span>
           <h3>Fourmis rouges & Cochenilles</h3>
-          <p><strong>Le problème :</strong> Les fourmis protègent les cochenilles et pucerons sur les jeunes pousses d'agrumes ou de letchis pour récolter leur miellat, épuisant l'arbre.</p>
-          <p><strong>Le geste arboricole :</strong> Supprimer les branches qui touchent les murs ou le sol (ponts d'accès) et dégager le collet de l'arbre.</p>
+          <p><strong>Le problème :</strong> les fourmis protègent les cochenilles et pucerons sur les jeunes pousses d'agrumes ou de letchis, épuisant l'arbre.</p>
+          <p><strong>Le geste arboricole :</strong> supprimer les branches qui touchent les murs ou le sol (ponts d'accès) et dégager le collet de l'arbre.</p>
         </article>
 
         <article class="wiki-card" data-category="nuisibles">
           <span class="wiki-badge badge-alert">Santé & Prévention</span>
           <h3>Moustiques (Aedes albopictus)</h3>
-          <p><strong>Le problème :</strong> Les palmes tombées au sol, les aisselles de certaines plantes et les branches creuses retiennent l'eau de pluie et deviennent des gîtes larvaires.</p>
-          <p><strong>Le geste arboricole :</strong> Évacuer les vieilles palmes, nettoyer les gouttières surplombées par les arbres et supprimer les bois morts creux.</p>
+          <p><strong>Le problème :</strong> les palmes tombées au sol et les branches creuses retiennent l'eau de pluie et deviennent des gîtes larvaires.</p>
+          <p><strong>Le geste arboricole :</strong> évacuer les vieilles palmes, nettoyer les gouttières surplombées par les arbres, supprimer les bois morts creux.</p>
         </article>
 
-        <!-- Fiches Compost & Gestion des déchets -->
         <article class="wiki-card" data-category="sol">
           <span class="wiki-badge badge-eco">Valorisation</span>
           <h3>Gestion raisonnée des déchets de chantier</h3>
-          <p><strong>Notre approche :</strong> Plutôt que de tout envoyer en déchetterie, nous trions sur place : les branchages sains peuvent être débités en paillage (BRF) pour protéger vos sols de la sécheresse.</p>
+          <p>Plutôt que de tout envoyer en déchetterie, nous trions sur place : les branchages sains sont débités en paillage (BRF) pour protéger vos sols de la sécheresse.</p>
         </article>
 
         <article class="wiki-card" data-category="sol">
           <span class="wiki-badge badge-eco">Sol vivant</span>
           <h3>Compostage sous climat tropical</h3>
-          <p><strong>L'équilibre clé :</strong> Alterner les matières vertes humides (tontes, épluchures) avec des matières brunes sèches (feuilles mortes, broyat de taille) pour éviter les mauvaises odeurs et attirer les vers de terre.</p>
+          <p>L'équilibre clé : alterner matières vertes humides (tontes, épluchures) et matières brunes sèches (feuilles mortes, broyat de taille).</p>
         </article>
 
-        <!-- Fiches Plantes endémiques -->
         <article class="wiki-card" data-category="endemique">
           <span class="wiki-badge badge-endemic">Patrimoine Péi</span>
           <h3>Bois de Nèfle, Lataniers & Vacoas</h3>
-          <p><strong>Préserver la flore indigène :</strong> Les espèces endémiques et indigènes de La Réunion (Bois de natte, Bois d'olive, Latanier rouge) demandent des tailles très douces et respectueuses de leur croissance lente. Nous privilégions leur conservation dans vos aménagements.</p>
+          <p>Les espèces endémiques de La Réunion demandent des tailles très douces, respectueuses de leur croissance lente. Nous privilégions leur conservation.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ENGAGEMENTS & PARTENARIAT RÉSEAU LA KOUR -->
-  <section id="engagements" class="section section-alt">
+  <!-- ENGAGEMENTS & PARTENARIAT -->
+  <section id="engagements" class="section">
     <div class="container partner-box">
       <div class="partner-content">
         <span class="section-tag">Partenariat & Anti-Gaspillage</span>
@@ -256,20 +197,17 @@
           À La Réunion, de nombreux arbres fruitiers produisent bien plus que ce qu'une famille peut consommer, tandis que des fruits finissent au sol.
         </p>
         <p>
-          Embelli'Réunion soutient et met en avant les initiatives locales comme <strong>Réseau La Kour</strong>, qui œuvre pour récupérer les fruits des jardins chez les particuliers afin de lutter contre le gaspillage alimentaire et limiter la prolifération des mouches des fruits.
-        </p>
-        <p class="partner-note">
-          <em>Vous avez un manguier, un letchi ou un avocatier trop chargé avant notre intervention ? Parlons-en lors de la visite devis !</em>
+          Embelli'Réunion soutient les initiatives locales comme <strong>Réseau La Kour</strong>, qui récupère les fruits des jardins chez les particuliers pour lutter contre le gaspillage alimentaire et la prolifération des mouches des fruits.
         </p>
       </div>
       <div class="partner-highlights">
         <div class="stat-card">
           <strong>100 % Batterie</strong>
-          <span>Outils silencieux sans émissions locales</span>
+          <span>Outils silencieux, sans émissions locales</span>
         </div>
         <div class="stat-card">
           <strong>Zéro Gaspillage</strong>
-          <span>Orientation vers le don de fruits & le broyat</span>
+          <span>Don de fruits & broyat</span>
         </div>
         <div class="stat-card">
           <strong>Proximité Nord</strong>
@@ -279,186 +217,94 @@
     </div>
   </section>
 
-  <!-- PRISE DE RENDEZ-VOUS DEVIS & AGENDA -->
-  <section id="devis" class="section">
-    <div class="container">
+  <!-- DEMANDE DE DEVIS — formulaire simple, envoi par WhatsApp ou e-mail -->
+  <section id="devis" class="section section-alt">
+    <div class="container devis-container">
       <div class="section-head">
-        <span class="section-tag">Planification</span>
-        <h2>Demander un créneau de visite devis</h2>
+        <span class="section-tag">Devis</span>
+        <h2>Demander une visite devis</h2>
         <p>
-          Les visites devis ont lieu principalement le <strong>mercredi matin</strong> et le <strong>samedi matin</strong> (ainsi que sur les créneaux libérés en semaine). Les chantiers se déroulent de <strong>9h30 à 15h30</strong>.
+          Le plus simple : un <a href="tel:+262692333946"><strong>coup de fil</strong></a>. Sinon, remplissez ce formulaire — il me parvient prêt à l'emploi, et vous m'envoyez les photos par WhatsApp ou e-mail à votre rythme.
         </p>
       </div>
 
-      <div class="booking-layout">
-        <!-- Étape 1 : Sélection du créneau -->
-        <div class="booking-calendar-card">
-          <div class="calendar-header">
-            <h3>1. Choisissez un créneau disponible</h3>
-            <button type="button" id="toggle-admin-btn" class="admin-link" title="Accès gestion planning Stéphane">
-              🔒 Gestion planning
-            </button>
+      <form id="booking-form" class="booking-form-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lastName">Nom *</label>
+            <input type="text" id="lastName" name="lastName" required />
           </div>
-          <p class="calendar-sub">1 rendez-vous devis par matinée. Si un créneau se libère plus tôt, je vous appelle pour vous proposer d'avancer notre passage.</p>
-
-          <div id="slots-list" class="slots-grid" aria-live="polite">
-            <!-- Rempli dynamiquement par app.js (depuis Google Sheet ou créneaux par défaut) -->
-          </div>
-
-          <div class="remote-quote-tip">
-            <strong>💡 Besoin rapide ?</strong> Vous pouvez aussi m'envoyer des photos de l'arbre et de son accès par <a href="https://wa.me/262692333946" target="_blank" rel="noopener">WhatsApp</a> ou e-mail pour une première estimation.
+          <div class="form-group">
+            <label for="firstName">Prénom *</label>
+            <input type="text" id="firstName" name="firstName" required />
           </div>
         </div>
 
-        <!-- Étape 2 : Formulaire de demande de devis -->
-        <form id="booking-form" class="booking-form-card">
-          <h3>2. Votre demande de devis</h3>
-          <p class="form-sub">Tous les éléments ci-dessous me permettront de préparer votre devis et de bien préparer la visite.</p>
+        <div class="form-group">
+          <label for="address">Adresse du lieu d'intervention *</label>
+          <input type="text" id="address" name="address" required />
+        </div>
 
-          <input type="hidden" id="selected-slot-id" name="slotId" required />
-          <div id="selected-slot-display" class="selected-slot-banner">
-            Aucun créneau sélectionné — cliquez sur une date à gauche.
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="lastName">Nom *</label>
-              <input type="text" id="lastName" name="lastName" required placeholder="Ex : Hoareau" />
-            </div>
-            <div class="form-group">
-              <label for="firstName">Prénom *</label>
-              <input type="text" id="firstName" name="firstName" required placeholder="Ex : Jean" />
-            </div>
-          </div>
-
+        <div class="form-row">
           <div class="form-group">
-            <label for="address">Adresse complète du lieu d'intervention *</label>
-            <input type="text" id="address" name="address" required placeholder="Numéro, rue, quartier, commune (ex : Beauséjour, 97438 Sainte-Marie)" />
+            <label for="phone">Téléphone *</label>
+            <input type="tel" id="phone" name="phone" required />
           </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="phone">Téléphone (SMS / WhatsApp) *</label>
-              <input type="tel" id="phone" name="phone" required placeholder="0692 XX XX XX" />
-            </div>
-            <div class="form-group">
-              <label for="email">E-mail (envoi du devis) *</label>
-              <input type="email" id="email" name="email" required placeholder="votre.nom@email.com" />
-            </div>
-          </div>
-
           <div class="form-group">
-            <label for="treeType">Type de végétaux</label>
-            <select id="treeType" name="treeType">
-              <option value="Fruitier">Arbre fruitier (Manguier, Letchi, Agrume...)</option>
-              <option value="Palmier">Palmier / Cocotier</option>
-              <option value="Ornemental">Arbre ornemental / Haie</option>
-              <option value="Endemique">Plante endémique / Jardin mixte</option>
-            </select>
+            <label for="email">E-mail (pour l'envoi du devis)</label>
+            <input type="email" id="email" name="email" />
           </div>
+        </div>
 
-          <div class="form-group">
-            <label>Contraintes à signaler (cochez ce qui s'applique)</label>
-            <div class="constraints-grid">
-              <label class="checkbox-label">
-                <input type="checkbox" name="constraints" value="Arbre proche d'une toiture ou varangue" />
-                <span>Arbre proche d'une toiture ou varangue</span>
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" name="constraints" value="Mobilier ou objets fragiles à protéger" />
-                <span>Mobilier ou objets fragiles à protéger</span>
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" name="constraints" value="Plantations fragiles à préserver" />
-                <span>Plantations fragiles à préserver</span>
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" name="constraints" value="Fils téléphoniques ou électriques à proximité" />
-                <span>Fils téléphoniques ou électriques à proximité</span>
-              </label>
-            </div>
+        <div class="form-group">
+          <label for="treeType">Type de végétaux</label>
+          <select id="treeType" name="treeType">
+            <option value="Fruitier">Arbre fruitier</option>
+            <option value="Palmier">Palmier / Cocotier</option>
+            <option value="Ornemental">Arbre ornemental / Haie</option>
+            <option value="Endemique">Plante endémique / Jardin mixte</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Contraintes à signaler (cochez ce qui s'applique)</label>
+          <div class="constraints-grid">
+            <label class="checkbox-label">
+              <input type="checkbox" name="constraints" value="Arbre proche d'une toiture ou varangue" />
+              <span>Toiture ou varangue proche</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="constraints" value="Mobilier ou objets fragiles à protéger" />
+              <span>Mobilier ou objets fragiles</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="constraints" value="Plantations fragiles à préserver" />
+              <span>Plantations fragiles</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="constraints" value="Fils téléphoniques ou électriques à proximité" />
+              <span>Fils téléphoniques ou électriques</span>
+            </label>
           </div>
+        </div>
 
-          <div class="form-group">
-            <label for="notes">Précisions (accès, hauteur estimée, autre contrainte...)</label>
-            <textarea id="notes" name="notes" rows="2" placeholder="Ex : Manguier proche de la varangue, accès facile par le portail..."></textarea>
-          </div>
+        <div class="form-group">
+          <label for="notes">Précisions (accès, hauteur, autre contrainte...)</label>
+          <textarea id="notes" name="notes" rows="2"></textarea>
+        </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="photoChannel">Envoi de photos avant visite</label>
-              <select id="photoChannel" name="photoChannel">
-                <option value="WhatsApp">Je les envoie par WhatsApp (0692 333 946)</option>
-                <option value="Email">Je les envoie par e-mail</option>
-                <option value="SurPlace">À voir directement sur place</option>
-              </select>
-            </div>
-          </div>
+        <p class="photo-note">📸 Vous pourrez m'envoyer les photos de l'arbre par <a href="https://wa.me/262692333946" target="_blank" rel="noopener">WhatsApp</a> ou <a href="mailto:embelli.reunion@gmail.com">e-mail</a>, avant ou après ce formulaire.</p>
 
-          <div class="remote-quote-tip" style="margin-bottom: 1.1rem;">
-            📸 <strong>Photos bienvenues :</strong> une vue de l'arbre, de son environnement et de l'accès. Envoyez-les par <a href="https://wa.me/262692333946" target="_blank" rel="noopener">WhatsApp (0692 333 946)</a> ou à <a href="mailto:embelli.reunion@gmail.com">embelli.reunion@gmail.com</a> — cela m'aide à préparer le devis.
-          </div>
-
-          <label class="checkbox-label">
-            <input type="checkbox" id="weatherAgreement" required />
-            <span>J'ai noté qu'en cas de fortes pluies, rafales de vent ou alerte météo, la visite ou le chantier est reporté prioritairement pour garantir la sécurité du grimpeur.</span>
-          </label>
-
-          <div class="form-row">
-            <button type="button" class="btn btn-outline" id="send-whatsapp-btn">
-              📱 Envoyer par WhatsApp
-            </button>
-            <button type="button" class="btn btn-outline" id="send-email-btn">
-              ✉️ Envoyer par e-mail
-            </button>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-full" id="submit-booking-btn" style="margin-top: 0.9rem;">
-            Confirmer ma demande de rendez-vous
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="send-whatsapp-btn">
+            📱 Envoyer par WhatsApp
           </button>
-          <p id="form-feedback" class="form-feedback" role="status"></p>
-        </form>
-      </div>
-
-      <!-- PANNEAU PRIVÉ (Planning 2 parties + Drag & Drop pour réorganiser/bloquer des plages) -->
-      <div id="admin-panel" class="admin-panel" hidden>
-        <div class="admin-header">
-          <div>
-            <h3>Espace Privé — Gestion du Planning (Public & Perso)</h3>
-            <p>Glissez-déposez (drag & drop) les cartes pour réorganiser vos rendez-vous devis, bloquer une plage perso (dentiste, garage) ou ouvrir un créneau libre en semaine.</p>
-          </div>
-          <button type="button" id="close-admin-btn" class="btn btn-outline">Fermer</button>
+          <button type="button" class="btn btn-outline" id="send-email-btn">
+            ✉️ Envoyer par e-mail
+          </button>
         </div>
-
-        <div class="admin-controls">
-          <input type="date" id="new-slot-date" />
-          <select id="new-slot-period">
-            <option value="Matin (9h30 - 12h00)">Matin (9h30 - 12h00)</option>
-            <option value="Après-midi (13h30 - 15h30)">Après-midi (13h30 - 15h30)</option>
-          </select>
-          <select id="new-slot-type">
-            <option value="available">Créneau Devis Public (Ouvert)</option>
-            <option value="private">Indisponibilité Privée (Dentiste, Garage, Chantier...)</option>
-          </select>
-          <input type="text" id="new-slot-label" placeholder="Note privée (ex: Garage Sainte-Marie)" />
-          <button type="button" id="add-slot-btn" class="btn btn-primary">Ajouter au planning</button>
-        </div>
-
-        <div class="kanban-board">
-          <div class="kanban-col" data-status="available">
-            <h4>🟢 Créneaux Publics Ouverts</h4>
-            <div class="kanban-list" id="col-available"></div>
-          </div>
-          <div class="kanban-col" data-status="booked">
-            <h4>📋 RDV Devis Réservés (glisser pour avancer/déplacer)</h4>
-            <div class="kanban-list" id="col-booked"></div>
-          </div>
-          <div class="kanban-col" data-status="private">
-            <h4>🔒 Plages Privées / Chantiers (masquées au public)</h4>
-            <div class="kanban-list" id="col-private"></div>
-          </div>
-        </div>
-      </div>
+        <p id="form-feedback" class="form-feedback" role="status"></p>
+      </form>
     </div>
   </section>
 
@@ -470,7 +316,7 @@
         <p>Stéphane Heurtin — Arboriste grimpeur diplômé<br />Beauséjour, 97438 Sainte-Marie, La Réunion</p>
       </div>
       <div>
-        <strong>Contact & Devis</strong>
+        <strong>Contact</strong>
         <p>
           Tél / WhatsApp : <a href="tel:+262692333946">0692 333 946</a><br />
           E-mail : <a href="mailto:embelli.reunion@gmail.com">embelli.reunion@gmail.com</a>
