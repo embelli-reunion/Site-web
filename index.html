@@ -310,10 +310,10 @@
           </div>
         </div>
 
-        <!-- Étape 2 : Formulaire compatible Facture.net -->
+        <!-- Étape 2 : Formulaire de demande de devis -->
         <form id="booking-form" class="booking-form-card">
-          <h3>2. Vos coordonnées (pour le devis)</h3>
-          <p class="form-sub">Ces informations permettent d'éditer directement votre devis officiel.</p>
+          <h3>2. Votre demande de devis</h3>
+          <p class="form-sub">Tous les éléments ci-dessous me permettront de préparer votre devis et de bien préparer la visite.</p>
 
           <input type="hidden" id="selected-slot-id" name="slotId" required />
           <div id="selected-slot-display" class="selected-slot-banner">
@@ -347,16 +347,44 @@
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="treeType">Type de végétaux</label>
-              <select id="treeType" name="treeType">
-                <option value="Fruitier">Arbre fruitier (Manguier, Letchi, Agrume...)</option>
-                <option value="Palmier">Palmier / Cocotier</option>
-                <option value="Ornemental">Arbre ornemental / Haie</option>
-                <option value="Endemique">Plante endémique / Jardin mixte</option>
-              </select>
+          <div class="form-group">
+            <label for="treeType">Type de végétaux</label>
+            <select id="treeType" name="treeType">
+              <option value="Fruitier">Arbre fruitier (Manguier, Letchi, Agrume...)</option>
+              <option value="Palmier">Palmier / Cocotier</option>
+              <option value="Ornemental">Arbre ornemental / Haie</option>
+              <option value="Endemique">Plante endémique / Jardin mixte</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Contraintes à signaler (cochez ce qui s'applique)</label>
+            <div class="constraints-grid">
+              <label class="checkbox-label">
+                <input type="checkbox" name="constraints" value="Arbre proche d'une toiture ou varangue" />
+                <span>Arbre proche d'une toiture ou varangue</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="constraints" value="Mobilier ou objets fragiles à protéger" />
+                <span>Mobilier ou objets fragiles à protéger</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="constraints" value="Plantations fragiles à préserver" />
+                <span>Plantations fragiles à préserver</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="constraints" value="Fils téléphoniques ou électriques à proximité" />
+                <span>Fils téléphoniques ou électriques à proximité</span>
+              </label>
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Précisions (accès, hauteur estimée, autre contrainte...)</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="Ex : Manguier proche de la varangue, accès facile par le portail..."></textarea>
+          </div>
+
+          <div class="form-row">
             <div class="form-group">
               <label for="photoChannel">Envoi de photos avant visite</label>
               <select id="photoChannel" name="photoChannel">
@@ -367,9 +395,8 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="notes">Précisions (accès, proximité fils/toiture, hauteur estimée)</label>
-            <textarea id="notes" name="notes" rows="2" placeholder="Ex : Manguier proche de la varangue, accès facile par le portail..."></textarea>
+          <div class="remote-quote-tip" style="margin-bottom: 1.1rem;">
+            📸 <strong>Photos bienvenues :</strong> une vue de l'arbre, de son environnement et de l'accès. Envoyez-les par <a href="https://wa.me/262692333946" target="_blank" rel="noopener">WhatsApp (0692 333 946)</a> ou à <a href="mailto:embelli.reunion@gmail.com">embelli.reunion@gmail.com</a> — cela m'aide à préparer le devis.
           </div>
 
           <label class="checkbox-label">
@@ -377,7 +404,16 @@
             <span>J'ai noté qu'en cas de fortes pluies, rafales de vent ou alerte météo, la visite ou le chantier est reporté prioritairement pour garantir la sécurité du grimpeur.</span>
           </label>
 
-          <button type="submit" class="btn btn-primary btn-full" id="submit-booking-btn">
+          <div class="form-row">
+            <button type="button" class="btn btn-outline" id="send-whatsapp-btn">
+              📱 Envoyer par WhatsApp
+            </button>
+            <button type="button" class="btn btn-outline" id="send-email-btn">
+              ✉️ Envoyer par e-mail
+            </button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="submit-booking-btn" style="margin-top: 0.9rem;">
             Confirmer ma demande de rendez-vous
           </button>
           <p id="form-feedback" class="form-feedback" role="status"></p>

@@ -4,10 +4,15 @@
  * - Gestion des thèmes saisonniers (Épuré / Cyclone / Endémique)
  * - Filtres de l'encyclopédie réunionnaise
  * - Planning 2 parties (Public & Privé) avec Drag & Drop et connexion Google Apps Script
+ * - Envoi de la demande de devis par WhatsApp ou e-mail (message pré-rempli)
  */
 
 // 1. URL de votre Web App Google Apps Script (à remplacer après déploiement de Code.gs)
 const APPS_SCRIPT_URL = "";
+
+// Coordonnées de réception des demandes
+const CONTACT_WHATSAPP = "262692333946";
+const CONTACT_EMAIL = "embelli.reunion@gmail.com";
 
 // Code PIN simple pour ouvrir l'espace de gestion privé sur le site (modifiable)
 const ADMIN_PIN = "97438";
@@ -159,41 +164,126 @@ function renderPublicSlots() {
 }
 
 /* ==========================================================================
-   5. FORMULAIRE DE RÉSERVATION COMPATIBLE FACTURE.NET
+   5. FORMULAIRE DE DEMANDE DE DEVIS (+ ENVOI WHATSAPP / E-MAIL)
    ========================================================================== */
+function collectRequestData(form) {
+  const slotId = document.getElementById("selected-slot-id").value;
+  const slot = planningSlots.find((s) => s.id === slotId);
+  const constraints = Array.from(
+    form.querySelectorAll('input[name="constraints"]:checked')
+  ).map((c) => c.value);
+
+  return {
+    slot,
+    lastName: form.lastName.value.trim(),
+    firstName: form.firstName.value.trim(),
+    address: form.address.value.trim(),
+    phone: form.phone.value.trim(),
+    email: form.email.value.trim(),
+    treeType: form.treeType.value,
+    photoChannel: form.photoChannel.value,
+    notes: form.notes.value.trim(),
+    constraints
+  };
+}
+
+function buildRequestMessage(d) {
+  const photosLabel =
+    d.photoChannel === "Email"
+      ? "par e-mail"
+      : d.photoChannel === "SurPlace"
+        ? "à voir directement sur place"
+        : "par WhatsApp";
+
+  const lines = [
+    "Bonjour Stéphane, je souhaite un devis d'élagage.",
+    "",
+    `Créneau souhaité : ${d.slot ? `${d.slot.date} — ${d.slot.period}` : "à convenir ensemble"}`,
+    `Nom : ${d.firstName} ${d.lastName}`,
+    `Adresse du lieu d'intervention : ${d.address}`,
+    `Téléphone : ${d.phone}`,
+    `E-mail : ${d.email}`,
+    `Type de végétaux : ${d.treeType}`
+  ];
+
+  if (d.constraints.length > 0) {
+    lines.push(`Contraintes signalées : ${d.constraints.join(", ")}`);
+  }
+  if (d.notes) {
+    lines.push(`Précisions : ${d.notes}`);
+  }
+  lines.push(`Photos de l'arbre : je vous les enverrai ${photosLabel}.`);
+
+  return lines.join("\n");
+}
+
 function initBookingForm() {
   const form = document.getElementById("booking-form");
   const feedback = document.getElementById("form-feedback");
   if (!form) return;
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  // Vérifie le créneau et les champs obligatoires avant tout envoi
+  function prepareSubmit() {
     const slotId = document.getElementById("selected-slot-id").value;
     if (!slotId) {
       feedback.textContent = "Merci de sélectionner un créneau disponible à gauche avant de valider.";
       feedback.style.color = "#9c3818";
-      return;
+      return null;
     }
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return null;
+    }
+    return collectRequestData(form);
+  }
 
-    const slot = planningSlots.find((s) => s.id === slotId);
+  // Bouton WhatsApp : ouvre WhatsApp avec le message pré-rempli
+  const waBtn = document.getElementById("send-whatsapp-btn");
+  if (waBtn) {
+    waBtn.addEventListener("click", () => {
+      const data = prepareSubmit();
+      if (!data) return;
+      const url = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(buildRequestMessage(data))}`;
+      window.open(url, "_blank", "noopener");
+    });
+  }
+
+  // Bouton e-mail : ouvre le client mail avec objet et corps pré-remplis
+  const mailBtn = document.getElementById("send-email-btn");
+  if (mailBtn) {
+    mailBtn.addEventListener("click", () => {
+      const data = prepareSubmit();
+      if (!data) return;
+      const subject = `Demande de devis élagage — ${data.firstName} ${data.lastName}`;
+      const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildRequestMessage(data))}`;
+      window.location.href = href;
+    });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = prepareSubmit();
+    if (!data) return;
+
     const payload = {
       action: "bookSlot",
-      slotId,
-      slotDate: slot ? `${slot.date} (${slot.period})` : slotId,
-      lastName: form.lastName.value.trim(),
-      firstName: form.firstName.value.trim(),
-      address: form.address.value.trim(),
-      phone: form.phone.value.trim(),
-      email: form.email.value.trim(),
-      treeType: form.treeType.value,
-      photoChannel: form.photoChannel.value,
-      notes: form.notes.value.trim()
+      slotId: data.slot ? data.slot.id : "",
+      slotDate: data.slot ? `${data.slot.date} (${data.slot.period})` : "",
+      lastName: data.lastName,
+      firstName: data.firstName,
+      address: data.address,
+      phone: data.phone,
+      email: data.email,
+      treeType: data.treeType,
+      photoChannel: data.photoChannel,
+      notes: data.notes,
+      constraints: data.constraints
     };
 
     // Mise à jour locale immédiate
-    if (slot) {
-      slot.status = "booked";
-      slot.label = `${payload.firstName} ${payload.lastName} — ${payload.address} (${payload.phone})`;
+    if (data.slot) {
+      data.slot.status = "booked";
+      data.slot.label = `${data.firstName} ${data.lastName} — ${data.address} (${data.phone})`;
     }
 
     if (APPS_SCRIPT_URL) {

@@ -490,6 +490,12 @@ a:hover { text-decoration: underline; }
   margin-bottom: 1.1rem;
   cursor: pointer;
 }
+.constraints-grid .checkbox-label { margin-bottom: 0.4rem; }
+.constraints-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.1rem 1.2rem;
+}
 .form-feedback {
   margin-top: 0.8rem;
   font-size: 0.9rem;
@@ -571,5 +577,5 @@ a:hover { text-decoration: underline; }
   .hero-grid, .partner-box, .booking-layout, .kanban-board {
     grid-template-columns: 1fr;
   }
-  .form-row { grid-template-columns: 1fr; }
+  .form-row, .constraints-grid { grid-template-columns: 1fr; }
 }
