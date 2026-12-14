@@ -209,6 +209,15 @@ section { scroll-margin-top: 90px; }
   font-family: var(--font-body); color: var(--text-muted);
 }
 .wiki-tab.active { background: var(--text-main); color: #ffffff; border-color: var(--text-main); }
+.wiki-note {
+  margin: 0 0 1.75rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  max-width: 680px;
+}
 .wiki-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
 .wiki-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
 .wiki-card[hidden] { display: none; }
