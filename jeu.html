@@ -84,7 +84,8 @@
         "Fourmis et larves de moustiques y trouvent leur compte...",
         "Réfléchissons ensemble à un juste milieu...",
         "Il existe des solutions...",
-        "Ne brisons pas complètement ce cycle naturel..."
+        "Ne brisons pas complètement ce cycle naturel...",
+        "Merci d'avoir joué !"
       ];
       const SLOW_START = MESSAGES.length - 3; // la chute ralentit sur les 3 dernières phrases
 
@@ -106,9 +107,12 @@
           // Ralentissement progressif sur les 3 dernières phrases
           gravity = Math.max(0, 1 - (msgIndex - SLOW_START + 1) * 0.3);
         }
-        msgEl.textContent = MESSAGES[msgIndex++];
+        msgEl.textContent = MESSAGES[msgIndex];
+        const isLast = msgIndex === MESSAGES.length - 1;
+        msgIndex++;
         msgEl.style.transition = "opacity 3s ease";
         msgEl.style.opacity = "1";
+        if (isLast) return; // la dernière phrase reste affichée
         setTimeout(() => {
           msgEl.style.transition = "opacity 3s ease";
           msgEl.style.opacity = "0";
