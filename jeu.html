@@ -70,27 +70,43 @@
       if (!ctx) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      /* ---------- Messages progressifs (10 s chacun : 5 s visibles, 5 s de fondu) ---------- */
+      /* ---------- Messages progressifs (3 s d'apparition, 4 s de lecture, 3 s de fondu) ---------- */
       const MESSAGES = [
-        "Soufflez",
-        "Votre souris agit tel un petit souffleur de feuilles...",
-        "Les feuilles d'un arbre tombent régulièrement...",
-        "Saviez-vous qu'elles suivent le cycle de la nature ?",
-        "Elles protègent le sol et participent à la fertilité du sol.",
-        "Elles participent à un sol vivant et au bien-être de votre arbre...",
+        "Soufflez sur les feuilles !",
+        "Les feuilles d'un arbre tombent régulièrement.",
+        "Normal me direz-vous !",
+        "Elles suivent le cycle de la nature...",
+        "Elles protègent le sol...",
+        "et participent à la fertilité du sol.",
+        "Elles participent à un sol vivant en maintenant une bonne humidité...",
+        "Elles sont essentielles au bien-être de votre arbre...",
+        "Mais elles n'ont pas que des avantages...",
+        "Fourmis et larves de moustiques y trouvent leur compte...",
         "Réfléchissons ensemble à un juste milieu...",
-        "Ne brisons pas complètement ce cycle naturel...",
-        "Le compostage peut être une solution...",
-        "Mais il y a des embûches...",
-        "Des solutions existent...",
-        "C'est à vous de choisir..."
+        "Il existe des solutions...",
+        "Ne brisons pas complètement ce cycle naturel..."
       ];
+      const SLOW_START = MESSAGES.length - 3; // la chute ralentit sur les 3 dernières phrases
+
       const msgEl = document.getElementById("msg");
       let msgIndex = 0;
+      let gravity = 1;      // force de chute des feuilles
+      let spawning = true;  // de nouvelles feuilles tombent-elles ?
+
       function nextMessage() {
-        if (msgIndex >= MESSAGES.length) return;
+        if (msgIndex >= MESSAGES.length) {
+          // Messages terminés : plus de nouvelles feuilles, plus de gravité — à vous de souffler
+          gravity = 0;
+          spawning = false;
+          return;
+        }
+        if (msgIndex < SLOW_START) {
+          gravity = 1;
+        } else {
+          // Ralentissement progressif sur les 3 dernières phrases
+          gravity = Math.max(0, 1 - (msgIndex - SLOW_START + 1) * 0.3);
+        }
         msgEl.textContent = MESSAGES[msgIndex++];
-        // Apparition progressive (3 s), puis 4 s de lecture, puis fondu de sortie (3 s)
         msgEl.style.transition = "opacity 3s ease";
         msgEl.style.opacity = "1";
         setTimeout(() => {
@@ -106,11 +122,8 @@
         ["#2d5a3c", "#1e3d29"], ["#6b8f5e", "#4c6b41"], ["#9cb56e", "#7a9552"],
         ["#b84a14", "#8f370e"], ["#d9a24a", "#b3812f"]
       ];
-      const COUNT = 70;              // feuilles en jeu
-      const SPAWN_MS = 60000;        // pendant 1 min, il en tombe toujours
-      const TOTAL_MS = 120000;       // à 2 min, plus aucune ne tombe
+      const COUNT = 70; // feuilles en jeu
 
-      const start = performance.now();
       let leaves = [];
       const mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
 
@@ -174,10 +187,6 @@
 
       let finished = false;
       function tick() {
-        const elapsed = performance.now() - start;
-        // Gravité pleine la 1re minute, puis décroît jusqu'à zéro à 2 min
-        const gravity = elapsed < SPAWN_MS ? 1 : Math.max(0, 1 - (elapsed - SPAWN_MS) / (TOTAL_MS - SPAWN_MS));
-
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const l of leaves) {
           const dx = l.x - mouse.x, dy = l.y - mouse.y, d = Math.hypot(dx, dy);
@@ -199,15 +208,15 @@
         }
         mouse.vx *= 0.8; mouse.vy *= 0.8;
 
-        // Feuilles sorties : recyclées en haut pendant la 1re minute, sinon éliminées
+        // Feuilles sorties : recyclées tant que la chute continue, sinon éliminées
         leaves = leaves.filter((l) => {
           if (!outOfBounds(l)) return true;
-          if (elapsed < SPAWN_MS) { Object.assign(l, makeLeaf(-30)); return true; }
+          if (spawning) { Object.assign(l, makeLeaf(-30)); return true; }
           return false;
         });
 
-        // Toutes les feuilles sont dehors : victoire !
-        if (elapsed >= SPAWN_MS && leaves.length === 0 && !finished) {
+        // Messages terminés et toutes les feuilles dehors : victoire !
+        if (!spawning && leaves.length === 0 && !finished) {
           finished = true;
           document.getElementById("win").classList.add("show");
         }
