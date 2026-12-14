@@ -13,10 +13,17 @@
       overflow: hidden;
     }
     #field { position: fixed; inset: 0; width: 100%; height: 100%; }
-    .hud {
-      position: fixed; top: 1rem; left: 1.25rem; margin: 0;
-      font-weight: 700; color: #2d5a3c; font-size: 0.95rem;
-      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+    .msg {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 5; pointer-events: none;
+      max-width: 82%; text-align: center;
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+      font-size: clamp(1.25rem, 3vw, 1.9rem);
+      font-weight: 600; color: #2d5a3c;
+      opacity: 0;
+      text-shadow:
+        -2px -2px 0 #ffffff, 2px -2px 0 #ffffff, -2px 2px 0 #ffffff, 2px 2px 0 #ffffff,
+        -2px 0 0 #ffffff, 2px 0 0 #ffffff, 0 -2px 0 #ffffff, 0 2px 0 #ffffff;
     }
     .back {
       display: inline-block;
@@ -46,8 +53,8 @@
 </head>
 <body>
   <canvas id="field"></canvas>
-  <p class="hud">🍃 Soufflez avec la souris — sortez toutes les feuilles de l'écran !</p>
-  <a class="back back-corner" href="index.html">🏠 Accueil</a>
+  <p class="msg" id="msg"></p>
+  <a class="back back-corner" href="index.html">Accueil</a>
   <div class="win" id="win">
     <div class="win-card">
       <h1>Votre patience a payé !</h1>
@@ -63,6 +70,37 @@
       if (!ctx) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+      /* ---------- Messages progressifs (10 s chacun : 5 s visibles, 5 s de fondu) ---------- */
+      const MESSAGES = [
+        "Soufflez",
+        "Votre souris agit tel un petit souffleur de feuilles...",
+        "Les feuilles d'un arbre tombent régulièrement...",
+        "Saviez-vous qu'elles suivent le cycle de la nature ?",
+        "Elles protègent le sol et participent à la fertilité du sol.",
+        "Elles participent à un sol vivant et au bien-être de votre arbre...",
+        "Réfléchissons ensemble à un juste milieu...",
+        "Ne brisons pas complètement ce cycle naturel...",
+        "Le compostage peut être une solution...",
+        "Mais il y a des embûches...",
+        "Des solutions existent...",
+        "C'est à vous de choisir..."
+      ];
+      const msgEl = document.getElementById("msg");
+      let msgIndex = 0;
+      function nextMessage() {
+        if (msgIndex >= MESSAGES.length) return;
+        msgEl.textContent = MESSAGES[msgIndex++];
+        msgEl.style.transition = "none";
+        msgEl.style.opacity = "1";
+        setTimeout(() => {
+          msgEl.style.transition = "opacity 5s ease";
+          msgEl.style.opacity = "0";
+          setTimeout(nextMessage, 5200);
+        }, 5000);
+      }
+      setTimeout(nextMessage, 1200);
+
+      /* ---------- Le jeu de feuilles ---------- */
       const COLORS = [
         ["#2d5a3c", "#1e3d29"], ["#6b8f5e", "#4c6b41"], ["#9cb56e", "#7a9552"],
         ["#b84a14", "#8f370e"], ["#d9a24a", "#b3812f"]
