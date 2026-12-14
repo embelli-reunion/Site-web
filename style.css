@@ -82,10 +82,22 @@ body[data-view="estimation"] .site-only { display: none; }
   color: var(--accent);
   margin: 0 0 0.8rem;
 }
-.gate-title {
-  font-size: clamp(1.8rem, 4.5vw, 3rem);
-  margin: 0 0 2rem;
+.gate-title, .gate-sub, .gate-ready {
+  margin: 0;
+  color: var(--accent);
+  /* Contour blanc : la couleur des feuilles ne perturbe pas la lecture */
+  text-shadow:
+    -3px -3px 0 #ffffff, 3px -3px 0 #ffffff, -3px 3px 0 #ffffff, 3px 3px 0 #ffffff,
+    -3px 0 0 #ffffff, 3px 0 0 #ffffff, 0 -3px 0 #ffffff, 0 3px 0 #ffffff,
+    0 6px 18px rgba(255, 255, 255, 0.95);
 }
+.gate-title {
+  font-size: clamp(1.7rem, 4.2vw, 2.8rem);
+  max-width: 760px;
+  margin-bottom: 0.6rem;
+}
+.gate-sub { font-size: clamp(1.05rem, 2.2vw, 1.4rem); margin-bottom: 3.2rem; }
+.gate-ready { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.1rem, 2.4vw, 1.5rem); margin-bottom: 1.2rem; }
 .gate-btn {
   font-family: var(--font-heading);
   font-size: 1.25rem;
@@ -94,24 +106,23 @@ body[data-view="estimation"] .site-only { display: none; }
   background: var(--accent);
   border: none;
   border-radius: 999px;
-  padding: 1rem 2.4rem;
+  padding: 1rem 2.8rem;
   cursor: pointer;
   box-shadow: var(--shadow);
   transition: transform 0.25s ease, background 0.25s ease;
 }
 .gate-btn:hover { background: var(--accent-hover); transform: scale(1.05); }
-.gate-hint { color: var(--text-muted); font-size: 0.88rem; margin: 1.4rem 0 0; }
-.gate-skip {
+.gate-back {
   background: none;
   border: none;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-family: var(--font-body);
   cursor: pointer;
   margin-top: 2.2rem;
   text-decoration: underline;
 }
-.gate-skip:hover { color: var(--accent); }
+.gate-back:hover { color: var(--accent); }
 
 /* ══════════ PORTAIL ══════════ */
 .portal {

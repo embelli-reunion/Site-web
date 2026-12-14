@@ -185,7 +185,6 @@ function enterSite(destination) {
 
 function initPortal() {
   const enterBtn = document.getElementById("enter-btn");
-  const skipBtn = document.getElementById("skip-btn");
   const gate = document.getElementById("gate");
   const portal = document.getElementById("portal");
 
@@ -202,13 +201,20 @@ function initPortal() {
       setTimeout(openPortal, 700);
     });
   }
-  if (skipBtn) skipBtn.addEventListener("click", openPortal);
+
+  // Bouton retour : on retourne souffler les feuilles
+  const backBtn = document.getElementById("portal-back");
+  if (backBtn) {
+    backBtn.addEventListener("click", () => {
+      portal.hidden = true;
+      gate.hidden = false;
+      gate.style.opacity = "1";
+    });
+  }
 
   document.querySelectorAll(".portal-card").forEach((card) => {
     card.addEventListener("click", () => enterSite(card.dataset.destination));
   });
-  const siteLink = document.getElementById("portal-site-link");
-  if (siteLink) siteLink.addEventListener("click", () => enterSite("site"));
 
   // Le lien "Estimation" du menu bascule la vue aussi
   const navEstimate = document.querySelector("[data-nav-estimate]");
