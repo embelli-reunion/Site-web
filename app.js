@@ -192,6 +192,9 @@ function attachLeafField(canvas, opts = {}) {
         l.spin += f * 0.02;
       }
       l.sway += l.swaySpeed;
+      // Rotation amortie et plafonnée : elle ne peut pas s'emballer avec le temps
+      l.spin *= 0.99;
+      l.spin = Math.max(-0.05, Math.min(0.05, l.spin));
       l.vx *= 0.96;
       l.vy = l.vy * 0.96 + 0.05 * o.fall;
       l.x += l.vx + Math.sin(l.sway) * o.swirl;
