@@ -220,13 +220,19 @@ function initPortal() {
     });
   }
 
-  // Bouton retour : on retourne souffler les feuilles
+  // Bouton retour : transition douce — le portail s'efface, les feuilles réapparaissent
   const backBtn = document.getElementById("portal-back");
   if (backBtn) {
     backBtn.addEventListener("click", () => {
-      portal.hidden = true;
-      gate.hidden = false;
-      gate.style.opacity = "1";
+      portal.style.transition = "opacity 0.7s ease";
+      portal.style.opacity = "0";
+      setTimeout(() => {
+        portal.hidden = true;
+        portal.style.opacity = "";
+        gate.hidden = false;
+        gate.style.opacity = "0";
+        requestAnimationFrame(() => { gate.style.opacity = "1"; });
+      }, 700);
     });
   }
 

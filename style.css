@@ -97,12 +97,12 @@ body[data-view="estimation"] .site-only { display: none; }
   font-size: clamp(1.1rem, 2.6vw, 1.6rem);
   font-weight: 700;
   font-family: var(--font-heading);
-  margin-bottom: 3.4rem;
+  margin: 3.4rem 0 0;
 }
 .gate-sub {
   font-family: var(--font-heading);
   font-size: clamp(1.05rem, 2.2vw, 1.4rem);
-  margin-bottom: 3rem;
+  margin: 0 0 3rem;
 }
 .gate-btn {
   font-family: var(--font-heading);
