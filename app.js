@@ -209,7 +209,10 @@ function attachLeafField(canvas, opts = {}) {
 }
 
 /* ==========================================================================
-   2. PORTAIL & NAVIGATION (une page, onglets + scrollspy)
+   2. NAVIGATION (une page, ancres #section + surbrillance au défilement)
+   Les liens sont de vraies ancres : l'URL affiche #accueil, #estimation...
+   scroll-behavior (CSS) rend le défilement doux, scroll-margin-top compense
+   l'en-tête collant. Le JS ne gère que la surbrillance de l'onglet actif.
    ========================================================================== */
 function enterSite(anchor) {
   const portal = document.getElementById("portal");
@@ -236,14 +239,6 @@ function initNavScrollSpy() {
     .map((l) => document.getElementById(l.dataset.scroll))
     .filter(Boolean);
 
-  // Clic : défilement doux vers la section
-  links.forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const el = document.getElementById(link.dataset.scroll);
-      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth" }); }
-    });
-  });
-
   // Surbrillance de l'onglet selon la section visible
   function update() {
     const offset = 120; // hauteur de l'en-tête collant
@@ -258,6 +253,7 @@ function initNavScrollSpy() {
     links.forEach((l) => l.classList.toggle("active", l.dataset.scroll === current.id));
   }
   window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("hashchange", update);
   update();
 }
 
