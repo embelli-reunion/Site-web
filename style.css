@@ -90,6 +90,11 @@ section { scroll-margin-top: 90px; }
     -3px 0 0 #ffffff, 3px 0 0 #ffffff, 0 -3px 0 #ffffff, 0 3px 0 #ffffff,
     0 6px 18px rgba(255, 255, 255, 0.95);
 }
+/* Nuit : fond sombre, contours inutiles — titre simplement blanc */
+html[data-tod="night"] .gate-eyebrow {
+  color: #ffffff;
+  text-shadow: none;
+}
 .portal-secret {
   position: fixed;
   bottom: 1.2rem;
