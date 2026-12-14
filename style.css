@@ -179,6 +179,31 @@ section { scroll-margin-top: 90px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .gallery-item { aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
 
+/* Fiche Google Business */
+.gmb-card {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  max-width: 560px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.gmb-card:hover { transform: translateY(-4px); border-color: var(--accent); text-decoration: none; }
+.gmb-logo {
+  display: flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px; flex-shrink: 0;
+  background: #ffffff; border: 1px solid var(--border); border-radius: 999px;
+}
+.gmb-info { display: flex; flex-direction: column; gap: 0.15rem; }
+.gmb-info strong { font-family: var(--font-heading); }
+.gmb-info > span { font-size: 0.88rem; color: var(--text-muted); }
+.gmb-cta { color: var(--accent); font-weight: 700; margin-top: 0.35rem; }
+
 /* Sections */
 .section { padding: 4.5rem 0; }
 .section-alt { background: var(--bg-alt); }
