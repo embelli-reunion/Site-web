@@ -173,16 +173,17 @@ section { scroll-margin-top: 90px; }
 .photo-placeholder { color: var(--text-muted); font-size: 0.9rem; text-align: center; padding: 1rem; }
 .logo-frame { background: #ffffff; box-shadow: var(--shadow); }
 .logo-frame img { object-fit: contain; padding: 1.2rem; }
-.hero-visual .logo-frame { width: 100%; aspect-ratio: 1 / 1; }
+.hero-visual { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.hero-visual .logo-frame { width: min(300px, 80%); aspect-ratio: 1 / 1; }
+.hero-visual .gmb-card { padding: 1rem 1.3rem; }
+.hero-visual .gmb-logo { width: 46px; height: 46px; }
+.hero-visual .gmb-logo svg { width: 26px; height: 26px; }
 
 /* Galerie */
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .gallery-item { aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
 
-/* Fiche Google Business & carte */
-.trust-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem; align-items: center; }
-.map-frame { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--bg-surface); }
-.map-frame iframe { display: block; width: 100%; height: 340px; }
+/* Fiche Google Business */
 .gmb-card {
   display: flex;
   align-items: center;
@@ -206,6 +207,7 @@ section { scroll-margin-top: 90px; }
 .gmb-info strong { font-family: var(--font-heading); }
 .gmb-info > span { font-size: 0.88rem; color: var(--text-muted); }
 .gmb-cta { color: var(--accent); font-weight: 700; margin-top: 0.35rem; }
+.contact-gmb { margin-top: 2rem; }
 
 /* Sections */
 .section { padding: 4.5rem 0; }
@@ -453,7 +455,7 @@ section { scroll-margin-top: 90px; }
 .site-footer a { color: #c7e2cf; }
 
 @media (max-width: 860px) {
-  .hero-grid, .partner-box, .gallery-grid, .form-row, .constraints-grid, .portal-cards, .trust-grid { grid-template-columns: 1fr; }
+  .hero-grid, .partner-box, .gallery-grid, .form-row, .constraints-grid, .portal-cards { grid-template-columns: 1fr; }
   .form-actions .btn, .portal-card { width: 100%; }
   .portal-inner { padding-top: 8vh; }
   .species-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
