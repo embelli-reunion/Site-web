@@ -3,7 +3,7 @@
  * - Portail d'entrée (feuilles discrètes) puis feuilles en fond sur tout le site
  * - Une seule page : onglets de navigation + surbrillance au défilement (scrollspy)
  * - Fiches devis à onglets + formulaire de contact (WhatsApp / e-mail)
- * - Thèmes saisonniers, filtres encyclopédie
+ * - Filtres encyclopédie
  */
 
 const CONTACT_WHATSAPP = "262692333946";
@@ -59,8 +59,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   initPortal();
   initNavScrollSpy();
-  initSeasonThemes();
   initEncyclopediaFilters();
+  initPrestationLinks();
   initRevealOnScroll();
   initFiches();
   initBookingForm();
@@ -262,17 +262,16 @@ function initNavScrollSpy() {
 }
 
 /* ==========================================================================
-   3. THÈMES SAISONNIERS
+   3. ENCADRES SAVOIR-FAIRE → ENCYCLOPÉDIE (avec le bon sous-onglet)
    ========================================================================== */
-function initSeasonThemes() {
-  const buttons = document.querySelectorAll(".theme-btn");
-  const banner = document.getElementById("season-banner");
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.documentElement.setAttribute("data-season", btn.dataset.setTheme);
-      buttons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      if (banner) banner.hidden = btn.dataset.setTheme !== "cyclone";
+function initPrestationLinks() {
+  document.querySelectorAll(".card.clickable[data-wiki]").forEach((card) => {
+    card.addEventListener("click", () => {
+      const filter = card.dataset.wiki;
+      const tab = document.querySelector(`.wiki-tab[data-filter="${filter}"]`);
+      if (tab) tab.click(); // active le sous-onglet et filtre les fiches
+      const section = document.getElementById("encyclopedie");
+      if (section) section.scrollIntoView({ behavior: "smooth" });
     });
   });
 }

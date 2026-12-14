@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-season="default">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,15 +34,6 @@
     </div>
   </div>
 
-  <!-- Bandeau d'alerte saisonnière -->
-  <div id="season-banner" class="season-banner" hidden>
-    <div class="container season-banner-inner">
-      <span class="season-badge">Saison Cyclonique (Nov. – Avril)</span>
-      <p>Anticipez les coups de vent : faites sécuriser vos arbres, cocotiers et branches proches des toitures avant les alertes météo.</p>
-      <a href="#contact" class="btn-mini">Demander une visite préventive</a>
-    </div>
-  </div>
-
   <!-- Navigation (une seule page, onglets → sections) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
@@ -56,11 +47,6 @@
         <a href="#estimation" data-scroll="estimation">Estimer</a>
         <a href="#contact" data-scroll="contact">Contact</a>
       </nav>
-      <div class="theme-switcher" title="Ambiances saisonnières">
-        <button type="button" class="theme-btn active" data-set-theme="default">☀️</button>
-        <button type="button" class="theme-btn" data-set-theme="cyclone">🌀</button>
-        <button type="button" class="theme-btn" data-set-theme="endemic">🌺</button>
-      </div>
     </div>
   </header>
 
@@ -103,26 +89,50 @@
         <div class="section-head reveal">
           <span class="section-tag">Savoir-faire</span>
           <h2>Des interventions adaptées aux essences tropicales</h2>
-          <p>Chaque arbre réagit différemment au climat de La Réunion. J'adapte la taille à l'espèce, à l'âge du sujet et à l'environnement de votre maison.</p>
         </div>
         <div class="cards-grid">
-          <article class="card reveal">
+          <article class="card clickable reveal" data-wiki="fruitiers">
             <div class="card-icon">🥭</div>
             <h3>Arbres fruitiers</h3>
             <p>Manguiers, letchis, avocatiers, agrumes, jacquiers.</p>
             <p class="card-detail">Taille de fructification et d'aération pour favoriser la lumière, limiter la hauteur de récolte et réduire l'humidité favorable aux parasites.</p>
+            <span class="card-hint">Voir l'encyclopédie →</span>
           </article>
-          <article class="card reveal">
+          <article class="card clickable reveal" data-wiki="palmiers">
             <div class="card-icon">🌴</div>
             <h3>Palmiers &amp; Cocotiers</h3>
             <p>Nettoyage de couronne et mise en sécurité.</p>
             <p class="card-detail">Retrait des palmes sèches et des régimes (cocos) présentant un risque de chute sur les toitures, véhicules ou passages piétons.</p>
+            <span class="card-hint">Voir l'encyclopédie →</span>
           </article>
-          <article class="card reveal">
+          <article class="card clickable reveal" data-wiki="ornementaux">
             <div class="card-icon">🌳</div>
             <h3>Arbres ornementaux</h3>
             <p>Flamboyants, frangipaniers, banians, haies vives.</p>
             <p class="card-detail">Taille douce respectant le port naturel de l'arbre, dégagement des fils et toitures, réduction de prise au vent avant la saison cyclonique.</p>
+            <span class="card-hint">Voir l'encyclopédie →</span>
+          </article>
+        </div>
+
+        <div class="section-head reveal savoir-head">
+          <span class="section-tag">Les gestes du métier</span>
+          <h2>Un travail d'arboriste, pas de simple ébranchage</h2>
+        </div>
+        <div class="cards-grid">
+          <article class="card reveal">
+            <div class="card-icon">🧗</div>
+            <h3>Techniques d'accès</h3>
+            <p class="card-detail">Grimpe sur cordes, sans nacelle ni griffes blessantes : j'accède à la cime sans écraser vos plantations ni abîmer l'écorce. Installation de lignes de vie, montée et descente en rappel contrôlées.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">🪚</div>
+            <h3>Coupe &amp; maîtrise de l'outil en hauteur</h3>
+            <p class="card-detail">Tronçonneuse d'élagage manipulée en position suspendue : coupe dirigée, zones de travail dégagées, et chaque branche est descendue à la corde — jamais en chute libre sur votre jardin.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">⚖️</div>
+            <h3>La réglementation à connaître</h3>
+            <p class="card-detail">Distances légales de plantation avec le voisin, responsabilité du propriétaire en cas d'arbre dangereux, haies mitoyennes, déclarations en mairie : je vous guide avant chaque intervention.</p>
           </article>
         </div>
       </div>
@@ -153,11 +163,49 @@
         </div>
         <div class="wiki-tabs reveal" role="tablist" aria-label="Catégories de l'encyclopédie">
           <button type="button" class="wiki-tab active" data-filter="all">Tout voir</button>
+          <button type="button" class="wiki-tab" data-filter="fruitiers">Arbres fruitiers</button>
+          <button type="button" class="wiki-tab" data-filter="palmiers">Palmiers &amp; Cocotiers</button>
+          <button type="button" class="wiki-tab" data-filter="ornementaux">Arbres ornementaux</button>
           <button type="button" class="wiki-tab" data-filter="nuisibles">Nuisibles &amp; Prévention</button>
           <button type="button" class="wiki-tab" data-filter="sol">Compost &amp; Déchets verts</button>
           <button type="button" class="wiki-tab" data-filter="endemique">Plantes Endémiques</button>
         </div>
         <div class="wiki-grid" id="wiki-grid">
+          <article class="wiki-card reveal" data-category="fruitiers">
+            <span class="wiki-badge badge-eco">Fruitiers</span>
+            <h3>Manguier &amp; Letchi</h3>
+            <p><strong>Le geste de l'élagueur :</strong> taille de fructification après la récolte — ouvrir le centre pour laisser passer le soleil, garder la ramure basse et accessible, et ramasser les fruits tombés (piège principal des mouches des fruits).</p>
+            <p><strong>Tarif :</strong> sève sans souci — 75 €/h.</p>
+          </article>
+          <article class="wiki-card reveal" data-category="fruitiers">
+            <span class="wiki-badge badge-alert">Sève irritante</span>
+            <h3>Jacquier &amp; Ficus</h3>
+            <p><strong>Le problème :</strong> leur sève laiteuse (latex) est très collante et irritante au contact de la peau et des yeux.</p>
+            <p><strong>Le geste de l'élagueur :</strong> chanelles de protection, nettoyage soigneux des outils et du sol, travail par temps sec. Ces végétaux demandent plus de temps : 100 €/h.</p>
+          </article>
+          <article class="wiki-card reveal" data-category="palmiers">
+            <span class="wiki-badge badge-eco">Palmiers</span>
+            <h3>Cocotier</h3>
+            <p><strong>Le problème :</strong> palmes sèches et régimes de cocos qui tombent sans prévenir — un vrai risque sur toiture, véhicule ou passage.</p>
+            <p><strong>Le geste de l'élagueur :</strong> nettoyage complet de la couronne et retrait des régimes avant maturité, descente contrôlée de chaque colis.</p>
+          </article>
+          <article class="wiki-card reveal" data-category="palmiers">
+            <span class="wiki-badge badge-endemic">Patrimoine Péi</span>
+            <h3>Latanier</h3>
+            <p><strong>À savoir :</strong> palmier emblématique de La Réunion, à croissance très lente — chaque palmene compte.</p>
+            <p><strong>Le geste de l'élagueur :</strong> taille minimaliste, uniquement les palmes vraiment sèches, jamais de coupe dans le cœur (stipe unique, sans repousse).</p>
+          </article>
+          <article class="wiki-card reveal" data-category="ornementaux">
+            <span class="wiki-badge badge-eco">Ornementaux</span>
+            <h3>Flamboyant &amp; Frangipanier</h3>
+            <p><strong>Le geste de l'élagueur :</strong> taille douce qui respecte le port naturel et la floraison — on éclaircit, on ne décapite pas. Intervenir après la floraison pour ne pas sacrifier la saison suivante.</p>
+          </article>
+          <article class="wiki-card reveal" data-category="ornementaux">
+            <span class="wiki-badge badge-eco">Ornementaux</span>
+            <h3>Banian &amp; grands sujets</h3>
+            <p><strong>Le problème :</strong> prise au vent importante et racines puissantes qui soulèvent dallages et canalisations.</p>
+            <p><strong>Le geste de l'élagueur :</strong> réduction de la couronne avant la saison cyclonique, dégagement des fils et toitures, surveillance des racines près des fondations.</p>
+          </article>
           <article class="wiki-card reveal" data-category="nuisibles">
             <span class="wiki-badge badge-alert">Nuisibles</span>
             <h3>Mouches des fruits (mangues, agrumes, goyaves)</h3>
