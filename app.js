@@ -62,7 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initPortal();
   initNavScrollSpy();
   initEncyclopediaFilters();
-  initPrestationLinks();
   initRevealOnScroll();
   initFiches();
   initBookingForm();
@@ -275,22 +274,7 @@ function initNavScrollSpy() {
 }
 
 /* ==========================================================================
-   3. ENCADRES SAVOIR-FAIRE → ENCYCLOPÉDIE (avec le bon sous-onglet)
-   ========================================================================== */
-function initPrestationLinks() {
-  document.querySelectorAll(".card.clickable[data-wiki]").forEach((card) => {
-    card.addEventListener("click", () => {
-      const filter = card.dataset.wiki;
-      const tab = document.querySelector(`.wiki-tab[data-filter="${filter}"]`);
-      if (tab) tab.click(); // active le sous-onglet et filtre les fiches
-      const section = document.getElementById("encyclopedie");
-      if (section) section.scrollIntoView({ behavior: "smooth" });
-    });
-  });
-}
-
-/* ==========================================================================
-   4. FILTRES ENCYCLOPÉDIE (avec mention adaptée à l'onglet)
+   3. FILTRES ENCYCLOPÉDIE (avec mention adaptée à l'onglet)
    ========================================================================== */
 const WIKI_NOTES = {
   all: "Au-delà de la taille, la santé d'un arbre se joue sous nos pieds : un sol vivant aide l'arbre à mieux se défendre face aux nuisibles.",

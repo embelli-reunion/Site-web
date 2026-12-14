@@ -192,7 +192,7 @@ section { scroll-margin-top: 90px; }
 .photo-placeholder { color: var(--text-muted); font-size: 0.9rem; text-align: center; padding: 1rem; }
 .logo-frame { background: #ffffff; box-shadow: var(--shadow); }
 .logo-frame img { object-fit: contain; padding: 1.2rem; }
-.hero-visual .logo-frame { width: min(300px, 80%); aspect-ratio: 1 / 1; margin: 0 auto; }
+.hero-visual .logo-frame { width: min(300px, 80%); aspect-ratio: 1 / 1; margin: 2.7rem auto 0; }
 
 /* Galerie */
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -222,7 +222,15 @@ section { scroll-margin-top: 90px; }
 .gmb-info strong { font-family: var(--font-heading); }
 .gmb-info > span { font-size: 0.88rem; color: var(--text-muted); }
 .gmb-cta { color: var(--accent); font-weight: 700; margin-top: 0.35rem; }
-.contact-gmb { margin-top: 2rem; }
+.contact-gmb { margin: 2.2rem auto 0; }
+.contact-note {
+  margin: 1.8rem 0;
+  max-width: 640px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+}
 
 /* Sections */
 .section { padding: 4.5rem 0; }
@@ -239,7 +247,19 @@ section { scroll-margin-top: 90px; }
 /* Cartes */
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
 .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
-.card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  flex-shrink: 0;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  font-size: 1.35rem;
+}
+.card-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; }
+.card-head h3 { margin: 0; }
 .card-detail { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0; }
 .card.clickable { cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease; }
 .card.clickable:hover { transform: translateY(-4px); border-color: var(--accent); }
