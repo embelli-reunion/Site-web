@@ -1,8 +1,9 @@
 /**
- * EMBELLI'RÉUNION — Logique Front-End v5
- * - Portail d'entrée (feuilles discrètes) vers Découvrir / Estimer
- * - Fiches devis à onglets : questions validées une à une, sauvegarde locale
- * - Thèmes saisonniers, filtres encyclopédie, formulaire WhatsApp / e-mail
+ * EMBELLI'RÉUNION — Logique Front-End v6
+ * - Portail d'entrée (feuilles discrètes) puis feuilles en fond sur tout le site
+ * - Une seule page : onglets de navigation + surbrillance au défilement (scrollspy)
+ * - Fiches devis à onglets + formulaire de contact (WhatsApp / e-mail)
+ * - Thèmes saisonniers, filtres encyclopédie
  */
 
 const CONTACT_WHATSAPP = "262692333946";
@@ -36,27 +37,28 @@ const HEIGHTS = [
 ];
 
 const DIAMETERS = [
-  { id: "d<30",   label: "Moins de 30 cm" },
-  { id: "d30-60", label: "Entre 30 et 60 cm" },
-  { id: "d60-100",label: "Entre 60 cm et 1 m" },
-  { id: "d>100",  label: "Plus de 1 m" }
+  { id: "d<30",    label: "Moins de 30 cm" },
+  { id: "d30-60",  label: "Entre 30 et 60 cm" },
+  { id: "d60-100", label: "Entre 60 cm et 1 m" },
+  { id: "d>100",   label: "Plus de 1 m" }
 ];
 
-const CONSTRAINTS = [
-  "Mobilier aux alentours",
-  "Fils de téléphone",
-  "Fils électrique"
-];
+const CONSTRAINTS = ["Mobilier aux alentours", "Fils de téléphone", "Fils électrique"];
 
 const HEURISTIC_VOLUME = { "h<5": 2, "h5-10": 5, "h10-15": 9, "h>15": 14 };
 const HEURISTIC_DIAM = { "d<30": 0.7, "d30-60": 1, "d60-100": 1.3, "d>100": 1.6 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Fond de feuilles sur tout le site : très discret, la lecture d'abord
+  attachLeafField(document.getElementById("leaves-bg"), {
+    count: 22, mouseRadius: 80, force: 0.25, fall: 0.35, alphaMin: 0.1, alphaMax: 0.18, swirl: 0.2, listenOnWindow: true
+  });
+  // Portail : feuilles un peu plus présentes
   attachLeafField(document.getElementById("portal-canvas"), {
     count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25
   });
   initPortal();
-  initNav();
+  initNavScrollSpy();
   initSeasonThemes();
   initEncyclopediaFilters();
   initRevealOnScroll();
@@ -73,8 +75,11 @@ const LEAF_COLORS = [
 ];
 
 function attachLeafField(canvas, opts = {}) {
+  if (!canvas) return;
+  // Accessibilité : pas d'animation si l'utilisateur préfère réduire les mouvements
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const o = Object.assign(
-    { count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25 },
+    { count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25, listenOnWindow: false },
     opts
   );
   const ctx = canvas.getContext("2d");
@@ -82,8 +87,8 @@ function attachLeafField(canvas, opts = {}) {
   const mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
 
   function resize() {
-    canvas.width = canvas.clientWidth || canvas.parentElement.clientWidth;
-    canvas.height = canvas.clientHeight || canvas.parentElement.clientHeight;
+    canvas.width = canvas.clientWidth || window.innerWidth;
+    canvas.height = canvas.clientHeight || window.innerHeight;
   }
   resize();
   window.addEventListener("resize", resize);
@@ -102,29 +107,39 @@ function attachLeafField(canvas, opts = {}) {
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.008 + Math.random() * 0.018,
         color: c1, color2: c2,
-        width: 0.38 + Math.random() * 0.22,   // limbes plus ou moins larges
+        width: 0.38 + Math.random() * 0.22,
         alpha: o.alphaMin + Math.random() * (o.alphaMax - o.alphaMin)
       });
     }
   }
   spawn(o.count);
 
-  const zone = canvas.parentElement || canvas;
-  zone.addEventListener("mousemove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.vx = e.clientX - mouse.x;
-    mouse.vy = e.clientY - mouse.y;
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  });
-  zone.addEventListener("mouseleave", () => { mouse.x = -9999; mouse.y = -9999; });
-  zone.addEventListener("touchmove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const t = e.touches[0];
-    mouse.x = t.clientX - rect.left;
-    mouse.y = t.clientY - rect.top;
-    mouse.vx = 6; mouse.vy = -2;
-  }, { passive: true });
+  // La souris souffle : écoute globale ou locale selon le champ
+  if (o.listenOnWindow) {
+    window.addEventListener("mousemove", (e) => {
+      mouse.vx = e.clientX - mouse.x;
+      mouse.vy = e.clientY - mouse.y;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+  } else {
+    const zone = canvas.parentElement || canvas;
+    zone.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.vx = e.clientX - mouse.x;
+      mouse.vy = e.clientY - mouse.y;
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    zone.addEventListener("mouseleave", () => { mouse.x = -9999; mouse.y = -9999; });
+    zone.addEventListener("touchmove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const t = e.touches[0];
+      mouse.x = t.clientX - rect.left;
+      mouse.y = t.clientY - rect.top;
+      mouse.vx = 6; mouse.vy = -2;
+    }, { passive: true });
+  }
 
   function drawLeaf(l) {
     const w = l.size * l.width;
@@ -194,36 +209,56 @@ function attachLeafField(canvas, opts = {}) {
 }
 
 /* ==========================================================================
-   2. PORTAIL & NAVIGATION ENTRE PAGES
+   2. PORTAIL & NAVIGATION (une page, onglets + scrollspy)
    ========================================================================== */
-function enterView(view, anchor) {
-  document.body.dataset.view = view;
+function enterSite(anchor) {
   const portal = document.getElementById("portal");
   if (portal && !portal.hidden) {
     portal.style.transition = "opacity 0.8s ease";
     portal.style.opacity = "0";
     setTimeout(() => { portal.hidden = true; }, 800);
   }
-  const target = anchor ? document.querySelector(anchor) : null;
-  if (target) target.scrollIntoView({ behavior: "instant" });
-  else window.scrollTo(0, 0);
+  if (anchor) {
+    const el = document.getElementById(anchor);
+    if (el) el.scrollIntoView({ behavior: "instant" });
+  }
 }
 
 function initPortal() {
   document.querySelectorAll(".portal-card").forEach((card) => {
-    card.addEventListener("click", () => enterView(card.dataset.destination));
+    card.addEventListener("click", () => enterSite(card.dataset.destination));
   });
 }
 
-function initNav() {
-  document.querySelectorAll("[data-nav]").forEach((link) => {
+function initNavScrollSpy() {
+  const links = Array.from(document.querySelectorAll("[data-scroll]"));
+  const sections = links
+    .map((l) => document.getElementById(l.dataset.scroll))
+    .filter(Boolean);
+
+  // Clic : défilement doux vers la section
+  links.forEach((link) => {
     link.addEventListener("click", (e) => {
-      const nav = link.dataset.nav;
-      if (nav === "decouvrir") { e.preventDefault(); enterView("decouvrir"); }
-      else if (nav === "estimation") { e.preventDefault(); enterView("estimation", "#estimation-anchor"); }
-      else if (nav === "decouvrir-devis") { enterView("decouvrir"); /* laisse le lien #devis s'ouvrir */ }
+      const el = document.getElementById(link.dataset.scroll);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth" }); }
     });
   });
+
+  // Surbrillance de l'onglet selon la section visible
+  function update() {
+    const offset = 120; // hauteur de l'en-tête collant
+    let current = sections[0];
+    sections.forEach((s) => {
+      if (s.getBoundingClientRect().top <= offset) current = s;
+    });
+    // bas de page : dernier onglet actif
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
+      current = sections[sections.length - 1];
+    }
+    links.forEach((l) => l.classList.toggle("active", l.dataset.scroll === current.id));
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
 }
 
 /* ==========================================================================
@@ -287,28 +322,17 @@ function saveFiches(state) {
 }
 
 function newFiche(index) {
-  return {
-    id: "fiche-" + Date.now() + "-" + index,
-    step: 0, // question en cours (0-based dans STEP_ORDER)
-    answers: {}
-  };
+  return { id: "fiche-" + Date.now() + "-" + index, step: 0, answers: {} };
 }
 
 const STEP_ORDER = ["vegetal", "prestation", "hauteur", "diametre", "volume", "contraintes", "evacuation"];
-
 const STEP_LABELS = {
-  vegetal: "Identification",
-  prestation: "Prestation",
-  hauteur: "Hauteur estimée",
-  diametre: "Diamètre à la base",
-  volume: "Volume estimé",
-  contraintes: "Contraintes",
-  evacuation: "Évacuation"
+  vegetal: "Identification", prestation: "Prestation", hauteur: "Hauteur estimée",
+  diametre: "Diamètre à la base", volume: "Volume estimé", contraintes: "Contraintes", evacuation: "Évacuation"
 };
 
 function ficheSpecies(f) {
-  const a = f.answers;
-  return (a.vegetal && SPECIES.find((s) => s.id === a.vegetal)) || null;
+  return (f.answers.vegetal && SPECIES.find((s) => s.id === f.answers.vegetal)) || null;
 }
 
 function ficheComplete(f) {
@@ -320,7 +344,7 @@ function ficheEstimate(f) {
   if (!ficheComplete(f)) return null;
   const a = f.answers;
   const sp = ficheSpecies(f);
-  const rate = sp ? sp.rate : (a.vegetal === "autre-palmier" ? 100 : 75);
+  const rate = sp ? sp.rate : 75;
   const hours = a.volume * (a.prestation === "abattage" ? 1.0 : 0.8);
   let factor = 1 + Math.min((a.contraintes || []).length * 0.1, 0.3);
   if (a.evacuation === "Oui") factor += 0.2;
@@ -400,7 +424,6 @@ function initFiches() {
     tabsEl.appendChild(add);
   }
 
-  // ——— Construction d'une étape (accordéon validé une à une)
   function stepBlock(f, key, title, bodyHtml, onValidate, valueText) {
     const idx = STEP_ORDER.indexOf(key);
     const answered = idx < f.step;
@@ -413,7 +436,7 @@ function initFiches() {
     head.className = "step-head";
     head.innerHTML = `<span class="step-num">${idx + 1}</span><span class="step-title">${title}</span>${valueText ? `<span class="step-value">${valueText}</span>` : ""}`;
     head.addEventListener("click", () => {
-      if (answered) { f.step = idx; render(); } // rouvrir pour modifier
+      if (answered) { f.step = idx; render(); }
     });
     block.appendChild(head);
 
@@ -421,8 +444,8 @@ function initFiches() {
       const body = document.createElement("div");
       body.className = "step-body";
       body.innerHTML = bodyHtml;
-      block.appendChild(body);
       onValidate(body);
+      block.appendChild(body);
     }
     return block;
   }
@@ -440,17 +463,16 @@ function initFiches() {
     card.className = "fiche-card";
     containerEl.appendChild(card);
 
-    // Étapes déjà validées + question en cours
     STEP_ORDER.forEach((key, idx) => {
       if (idx > f.step) return;
       const a = f.answers;
-      let title = STEP_LABELS[key];
+      const title = STEP_LABELS[key];
       let valueText = "";
       let bodyHtml = "";
       let onValidate = () => {};
 
       if (key === "vegetal") {
-        valueText = a.vegetal ? (() => { const s = ficheSpecies(f); return s ? `${s.emoji} ${s.name}` : ""; })() : "";
+        valueText = (() => { const s = ficheSpecies(f); return s ? `${s.emoji} ${s.name}` : ""; })();
         bodyHtml = `
           <p class="step-question">Que faut-il entretenir ou abattre ?</p>
           <div class="type-chips">
@@ -495,7 +517,7 @@ function initFiches() {
       }
 
       if (key === "prestation") {
-        valueText = a.prestation === "abattage" ? "🪓 Abattage · Démontage" : a.prestation === "taille" ? "✂️ Taille d'entretien" : "";
+        valueText = a.prestation === "abattage" ? "Abattage · Démontage" : a.prestation === "taille" ? "Taille d'entretien" : "";
         bodyHtml = `
           <p class="step-question">Quel type d'intervention ?</p>
           <div class="option-grid">
@@ -596,11 +618,9 @@ function initFiches() {
         onValidate = (body) => pickButton(body, ".option-card", "value", (v) => { a.evacuation = v; saveFiches(state); });
       }
 
-      const block = stepBlock(f, key, title, bodyHtml, onValidate, valueText);
-      card.appendChild(block);
+      card.appendChild(stepBlock(f, key, title, bodyHtml, onValidate, valueText));
     });
 
-    // Bouton Valider la question en cours
     const currentKey = STEP_ORDER[f.step];
     if (currentKey) {
       const validate = document.createElement("button");
@@ -614,7 +634,6 @@ function initFiches() {
       });
       card.appendChild(validate);
     } else {
-      // Fiche complète : récapitulatif + modification
       const est = ficheEstimate(f);
       const a = f.answers;
       const sp = ficheSpecies(f);
@@ -624,7 +643,7 @@ function initFiches() {
       recap.className = "fiche-estimate";
       recap.innerHTML = `
         <div class="estimate-summary">
-          <div><span>Végétal</span><strong>${sp ? `${sp.emoji} ${sp.name}` : "—"} × 1 fiche</strong></div>
+          <div><span>Végétal</span><strong>${sp ? `${sp.emoji} ${sp.name}` : "—"}</strong></div>
           <div><span>Prestation</span><strong>${a.prestation === "abattage" ? "Abattage · Démontage" : "Taille d'entretien"}</strong></div>
           <div><span>Hauteur</span><strong>${h ? h.label : "—"}</strong></div>
           <div><span>Diamètre à la base</span><strong>${d ? d.label : "—"}</strong></div>
@@ -689,7 +708,7 @@ function initFiches() {
 }
 
 /* ==========================================================================
-   7. FORMULAIRE DE DEVIS (WhatsApp / e-mail)
+   7. FORMULAIRE DE CONTACT (WhatsApp / e-mail)
    ========================================================================== */
 function initBookingForm() {
   const form = document.getElementById("booking-form");
