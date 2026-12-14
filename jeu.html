@@ -90,13 +90,14 @@
       function nextMessage() {
         if (msgIndex >= MESSAGES.length) return;
         msgEl.textContent = MESSAGES[msgIndex++];
-        msgEl.style.transition = "none";
+        // Apparition progressive (3 s), puis 4 s de lecture, puis fondu de sortie (3 s)
+        msgEl.style.transition = "opacity 3s ease";
         msgEl.style.opacity = "1";
         setTimeout(() => {
-          msgEl.style.transition = "opacity 5s ease";
+          msgEl.style.transition = "opacity 3s ease";
           msgEl.style.opacity = "0";
-          setTimeout(nextMessage, 5200);
-        }, 5000);
+          setTimeout(nextMessage, 3200);
+        }, 7000);
       }
       setTimeout(nextMessage, 1200);
 

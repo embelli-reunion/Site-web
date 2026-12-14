@@ -95,13 +95,17 @@ section { scroll-margin-top: 90px; }
   bottom: 1.2rem;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  opacity: 0.3;
-  transition: opacity 0.2s ease;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  opacity: 0.75;
   white-space: nowrap;
+  transition: opacity 0.2s ease, background 0.2s ease;
 }
-.portal-secret:hover { opacity: 1; color: var(--accent); }
+.portal-secret:hover { opacity: 1; background: var(--accent-hover); text-decoration: none; }
 .portal-title { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 2.2rem; }
 .portal-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 .portal-card {
