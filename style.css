@@ -97,7 +97,12 @@ body[data-view="estimation"] .site-only { display: none; }
   font-size: clamp(1.1rem, 2.6vw, 1.6rem);
   font-weight: 700;
   font-family: var(--font-heading);
-  margin-bottom: 2.8rem;
+  margin-bottom: 3.4rem;
+}
+.gate-sub {
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  margin-bottom: 3rem;
 }
 .gate-btn {
   font-family: var(--font-heading);
@@ -114,7 +119,7 @@ body[data-view="estimation"] .site-only { display: none; }
 }
 .gate-btn:hover { background: var(--accent-hover); transform: scale(1.05); }
 .portal-back {
-  margin-top: 2.4rem;
+  margin-top: 4rem;
   min-width: 200px;
 }
 
@@ -129,9 +134,11 @@ body[data-view="estimation"] .site-only { display: none; }
   justify-content: center;
   padding: 2rem;
   animation: fadeIn 0.8s ease;
+  overflow: hidden;
 }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.portal-inner { text-align: center; max-width: 820px; width: 100%; }
+#portal-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portal-inner { position: relative; z-index: 2; text-align: center; max-width: 820px; width: 100%; }
 .portal-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 2.2rem; }
 .portal-cards {
   display: grid;

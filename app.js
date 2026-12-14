@@ -54,21 +54,21 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ==========================================================================
-   1. SAS D'ENTRÉE : FEUILLES ANIMÉES + SOUFFLE DE LA SOURIS
+   1. CHAMP DE FEUILLES (canvas) — utilisé par le sas (marqué) et le portail (discret)
    ========================================================================== */
-function initLeavesGate() {
-  const gate = document.getElementById("gate");
-  const canvas = document.getElementById("leaves-canvas");
-  if (!gate || !canvas) return;
+function attachLeafField(canvas, opts = {}) {
+  const o = Object.assign(
+    { count: 70, mouseRadius: 120, force: 2.2, fall: 1, alphaMin: 0.55, alphaMax: 0.9, swirl: 0.4 },
+    opts
+  );
   const ctx = canvas.getContext("2d");
-
   const COLORS = ["#2d5a3c", "#6b8f5e", "#9cb56e", "#b84a14", "#d9a24a", "#4b554e"];
   let leaves = [];
   const mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
 
   function resize() {
-    canvas.width = gate.clientWidth;
-    canvas.height = gate.clientHeight;
+    canvas.width = canvas.clientWidth || canvas.parentElement.clientWidth;
+    canvas.height = canvas.clientHeight || canvas.parentElement.clientHeight;
   }
   resize();
   window.addEventListener("resize", resize);
@@ -82,27 +82,28 @@ function initLeavesGate() {
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.04,
         vx: (Math.random() - 0.5) * 0.4,
-        vy: 0.4 + Math.random() * 0.8,
+        vy: (0.4 + Math.random() * 0.8) * o.fall,
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.01 + Math.random() * 0.02,
         color: COLORS[Math.floor(Math.random() * COLORS.length)],
-        alpha: 0.55 + Math.random() * 0.35
+        alpha: o.alphaMin + Math.random() * (o.alphaMax - o.alphaMin)
       });
     }
   }
-  spawn(Math.min(70, Math.floor(canvas.width / 18)));
+  spawn(o.count);
 
   // La souris souffle : les feuilles proches sont repoussées et virevoltent
-  gate.addEventListener("mousemove", (e) => {
+  const zone = canvas.parentElement || canvas;
+  zone.addEventListener("mousemove", (e) => {
     const rect = canvas.getBoundingClientRect();
     mouse.vx = e.clientX - mouse.x;
     mouse.vy = e.clientY - mouse.y;
     mouse.x = e.clientX - rect.left;
     mouse.y = e.clientY - rect.top;
   });
-  gate.addEventListener("mouseleave", () => { mouse.x = -9999; mouse.y = -9999; });
+  zone.addEventListener("mouseleave", () => { mouse.x = -9999; mouse.y = -9999; });
   // Sur mobile : un toucher souffle autour du point touché
-  gate.addEventListener("touchmove", (e) => {
+  zone.addEventListener("touchmove", (e) => {
     const rect = canvas.getBoundingClientRect();
     const t = e.touches[0];
     mouse.x = t.clientX - rect.left;
@@ -138,24 +139,23 @@ function initLeavesGate() {
   function tick() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     leaves.forEach((l) => {
-      // souffle de la souris (rayon ~120px)
       const dx = l.x - mouse.x;
       const dy = l.y - mouse.y;
       const d = Math.hypot(dx, dy);
-      if (d < 120) {
-        const f = (120 - d) / 120;
-        l.vx += (dx / Math.max(d, 1)) * f * 2.2 + mouse.vx * f * 0.12;
-        l.vy += (dy / Math.max(d, 1)) * f * 2.2 + mouse.vy * f * 0.12 - f * 0.6;
+      if (d < o.mouseRadius) {
+        const f = (o.mouseRadius - d) / o.mouseRadius;
+        l.vx += (dx / Math.max(d, 1)) * f * o.force + mouse.vx * f * 0.12;
+        l.vy += (dy / Math.max(d, 1)) * f * o.force + mouse.vy * f * 0.12 - f * 0.6;
         l.spin += f * 0.02;
       }
       l.sway += l.swaySpeed;
-      l.vx *= 0.96;                       // frottement de l'air
-      l.vy = l.vy * 0.96 + 0.05;          // retombe doucement
-      l.x += l.vx + Math.sin(l.sway) * 0.4;
+      l.vx *= 0.96;                                     // frottement de l'air
+      l.vy = l.vy * 0.96 + 0.05 * o.fall;               // retombe doucement
+      l.x += l.vx + Math.sin(l.sway) * o.swirl;
       l.y += l.vy;
       l.angle += l.spin;
       // rebouclage sur les bords
-      if (l.y > canvas.height + 30) { l.y = -30; l.x = Math.random() * canvas.width; l.vy = 0.4 + Math.random() * 0.8; }
+      if (l.y > canvas.height + 30) { l.y = -30; l.x = Math.random() * canvas.width; l.vy = (0.4 + Math.random() * 0.8) * o.fall; }
       if (l.x > canvas.width + 30) l.x = -30;
       if (l.x < -30) l.x = canvas.width + 30;
       drawLeaf(l);
@@ -165,8 +165,26 @@ function initLeavesGate() {
   }
   tick();
 
-  // Stocke le burst pour la transition d'entrée
-  gate.__burst = burst;
+  return { burst };
+}
+
+/* ==========================================================================
+   1bis. SAS D'ENTRÉE : feuilles marquées — et PORTAIL : feuilles discrètes
+   ========================================================================== */
+function initLeavesGate() {
+  const gate = document.getElementById("gate");
+  const canvas = document.getElementById("leaves-canvas");
+  if (!gate || !canvas) return;
+
+  const field = attachLeafField(canvas, { count: 70, mouseRadius: 120, force: 2.2, fall: 1 });
+  gate.__burst = field.burst;
+
+  // Portail : mêmes feuilles, en plus rare, plus lentes et plus discrètes
+  const portal = document.getElementById("portal");
+  const portalCanvas = document.getElementById("portal-canvas");
+  if (portal && portalCanvas) {
+    attachLeafField(portalCanvas, { count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25 });
+  }
 }
 
 /* ==========================================================================
