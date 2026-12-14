@@ -82,7 +82,7 @@ body[data-view="estimation"] .site-only { display: none; }
   color: var(--accent);
   margin: 0 0 0.8rem;
 }
-.gate-title, .gate-sub, .gate-ready {
+.gate-eyebrow, .gate-sub {
   margin: 0;
   color: var(--accent);
   /* Contour blanc : la couleur des feuilles ne perturbe pas la lecture */
@@ -91,13 +91,15 @@ body[data-view="estimation"] .site-only { display: none; }
     -3px 0 0 #ffffff, 3px 0 0 #ffffff, 0 -3px 0 #ffffff, 0 3px 0 #ffffff,
     0 6px 18px rgba(255, 255, 255, 0.95);
 }
-.gate-title {
-  font-size: clamp(1.7rem, 4.2vw, 2.8rem);
-  max-width: 760px;
-  margin-bottom: 0.6rem;
+.gate-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  font-family: var(--font-heading);
+  margin-bottom: 4.5rem;
 }
-.gate-sub { font-size: clamp(1.05rem, 2.2vw, 1.4rem); margin-bottom: 3.2rem; }
-.gate-ready { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.1rem, 2.4vw, 1.5rem); margin-bottom: 1.2rem; }
+.gate-sub { font-family: var(--font-heading); font-size: clamp(1.05rem, 2.2vw, 1.4rem); margin-bottom: 3.2rem; }
 .gate-btn {
   font-family: var(--font-heading);
   font-size: 1.25rem;
