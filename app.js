@@ -49,6 +49,8 @@ const HEURISTIC_VOLUME = { "h<5": 2, "h5-10": 5, "h10-15": 9, "h>15": 14 };
 const HEURISTIC_DIAM = { "d<30": 0.7, "d30-60": 1, "d60-100": 1.3, "d>100": 1.6 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Mode nuit automatique (19h – 7h) : arrière-plan et feuilles s'assombrissent
+  initNightMode();
   // Fond de feuilles sur tout le site : très discret, la lecture d'abord
   attachLeafField(document.getElementById("leaves-bg"), {
     count: 22, mouseRadius: 80, force: 0.25, fall: 0.35, alphaMin: 0.1, alphaMax: 0.18, swirl: 0.2, listenOnWindow: true
@@ -73,11 +75,23 @@ const LEAF_COLORS = [
   ["#2d5a3c", "#1e3d29"], ["#6b8f5e", "#4c6b41"], ["#9cb56e", "#7a9552"],
   ["#b84a14", "#8f370e"], ["#d9a24a", "#b3812f"]
 ];
+const NIGHT_LEAF_COLORS = [
+  ["#3d6b4f", "#24422f"], ["#5a7d68", "#3c5945"], ["#7d9a6a", "#5d7a4c"],
+  ["#8a5a2e", "#6a431f"]
+];
+
+// Mode nuit automatique : entre 19h et 7h, le site passe en ambiance soirée
+function initNightMode() {
+  const h = new Date().getHours();
+  if (h >= 19 || h < 7) document.documentElement.setAttribute("data-tod", "night");
+}
 
 function attachLeafField(canvas, opts = {}) {
   if (!canvas) return;
   // Accessibilité : pas d'animation si l'utilisateur préfère réduire les mouvements
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const night = document.documentElement.getAttribute("data-tod") === "night";
+  const palette = night ? NIGHT_LEAF_COLORS : LEAF_COLORS;
   const o = Object.assign(
     { count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25, listenOnWindow: false },
     opts
@@ -95,7 +109,7 @@ function attachLeafField(canvas, opts = {}) {
 
   function spawn(n) {
     for (let i = 0; i < n; i++) {
-      const [c1, c2] = LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)];
+      const [c1, c2] = palette[Math.floor(Math.random() * palette.length)];
       leaves.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
