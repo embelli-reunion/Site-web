@@ -443,23 +443,6 @@ section { scroll-margin-top: 90px; }
   margin-bottom: 2rem;
 }
 .contact-btn { width: 100%; }
-.contact-details {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-}
-.contact-details > div {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1rem 1.3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-.contact-details strong { font-family: var(--font-heading); color: var(--accent); }
-.contact-details span { color: var(--text-muted); font-size: 0.92rem; }
-
 /* Partenariat */
 .partner-box { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: center; }
 .partner-highlights { display: grid; gap: 1rem; }
