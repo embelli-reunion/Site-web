@@ -12,6 +12,7 @@
       color: #141715;
       overflow: hidden;
     }
+    body.night { background: #131a15; color: #e8ede9; }
     #field { position: fixed; inset: 0; width: 100%; height: 100%; }
     .msg {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -25,6 +26,7 @@
         -2px -2px 0 #ffffff, 2px -2px 0 #ffffff, -2px 2px 0 #ffffff, 2px 2px 0 #ffffff,
         -2px 0 0 #ffffff, 2px 0 0 #ffffff, 0 -2px 0 #ffffff, 0 2px 0 #ffffff;
     }
+    body.night .msg { color: #ffffff; text-shadow: none; }
     .back {
       display: inline-block;
       background: #2d5a3c; color: #ffffff;
@@ -32,23 +34,28 @@
       text-decoration: none; font-weight: 700;
     }
     .back:hover { background: #21442d; }
+    body.night .back { background: #7fbf9a; color: #10160f; }
     .back-corner { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); }
     .win {
       position: fixed; inset: 0; z-index: 10;
       display: none; align-items: center; justify-content: center;
       background: rgba(250, 250, 247, 0.92); padding: 1.5rem;
     }
+    body.night .win { background: rgba(19, 26, 21, 0.92); }
     .win.show { display: flex; }
     .win-card {
       text-align: center; padding: 2.5rem 2rem; background: #ffffff;
       border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
       max-width: 420px;
     }
+    body.night .win-card { background: #1c251f; }
     .win-card h1 {
       font-family: "Quicksand", "Trebuchet MS", sans-serif;
       color: #2d5a3c; margin: 0 0 0.75rem; font-size: 1.5rem;
     }
+    body.night .win-card h1 { color: #7fbf9a; }
     .win-card p { margin: 0 0 1.5rem; color: #4b554e; }
+    body.night .win-card p { color: #a5b3a8; }
   </style>
 </head>
 <body>
@@ -70,6 +77,11 @@
       if (!ctx) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+      // Mode nuit, cohérent avec le site (19h – 7h)
+      const hour = new Date().getHours();
+      if (hour >= 19 || hour < 7) document.body.classList.add("night");
+      const night = document.body.classList.contains("night");
+
       /* ---------- Messages progressifs (3 s d'apparition, 4 s de lecture, 3 s de fondu) ---------- */
       const MESSAGES = [
         "Soufflez sur les feuilles !",
@@ -87,7 +99,7 @@
         "Ne brisons pas complètement ce cycle naturel...",
         "Merci d'avoir joué !"
       ];
-      const SLOW_START = MESSAGES.length - 3; // la chute ralentit sur les 3 dernières phrases
+      const SLOW_START = MESSAGES.length - 4; // la chute ralentit sur les 3 dernières phrases du discours
 
       const msgEl = document.getElementById("msg");
       let msgIndex = 0;
@@ -103,9 +115,11 @@
         }
         if (msgIndex < SLOW_START) {
           gravity = 1;
-        } else {
-          // Ralentissement progressif sur les 3 dernières phrases
+        } else if (msgIndex < MESSAGES.length - 1) {
+          // Ralentissement progressif sur les 3 dernières phrases du discours
           gravity = Math.max(0, 1 - (msgIndex - SLOW_START + 1) * 0.3);
+        } else {
+          gravity = 0;
         }
         msgEl.textContent = MESSAGES[msgIndex];
         const isLast = msgIndex === MESSAGES.length - 1;
@@ -122,11 +136,19 @@
       setTimeout(nextMessage, 1200);
 
       /* ---------- Le jeu de feuilles ---------- */
-      const COLORS = [
+      const DAY_COLORS = [
         ["#2d5a3c", "#1e3d29"], ["#6b8f5e", "#4c6b41"], ["#9cb56e", "#7a9552"],
         ["#b84a14", "#8f370e"], ["#d9a24a", "#b3812f"]
       ];
-      const COUNT = 70; // feuilles en jeu
+      const NIGHT_COLORS = [
+        ["#3d6b4f", "#24422f"], ["#5a7d68", "#3c5945"], ["#7d9a6a", "#5d7a4c"],
+        ["#8a5a2e", "#6a431f"]
+      ];
+      const PALETTE = night ? NIGHT_COLORS : DAY_COLORS;
+
+      // Moins de feuilles sur mobile : c'est la clé pour rester fluide
+      const IS_MOBILE = Math.min(innerWidth, innerHeight) < 700 || /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
+      const COUNT = IS_MOBILE ? 30 : 70;
 
       let leaves = [];
       const mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
@@ -135,21 +157,49 @@
       resize();
       window.addEventListener("resize", resize);
 
+      // Chaque feuille est pré-dessinée UNE fois dans un petit canvas (sprite) :
+      // à chaque image, on ne fait qu'un drawImage au lieu de redessiner courbes + dégradé.
+      function makeSprite(color1, color2, size, widthRatio) {
+        const pad = Math.ceil(size * 1.4);
+        const img = document.createElement("canvas");
+        img.width = pad * 2;
+        img.height = pad * 2;
+        const g = img.getContext("2d");
+        g.translate(pad, pad);
+        const w = size * widthRatio;
+        g.strokeStyle = color2;
+        g.lineWidth = Math.max(1, size * 0.08);
+        g.beginPath(); g.moveTo(0, size); g.lineTo(0, size * 1.3); g.stroke();
+        const grad = g.createLinearGradient(0, size, 0, -size);
+        grad.addColorStop(0, color2); grad.addColorStop(1, color1);
+        g.fillStyle = grad;
+        g.beginPath(); g.moveTo(0, size);
+        g.bezierCurveTo(-w * 1.1, size * 0.5, -w * 0.75, -size * 0.4, 0, -size);
+        g.bezierCurveTo(w * 0.9, -size * 0.35, w * 1.05, size * 0.45, 0, size);
+        g.fill();
+        g.globalAlpha = 0.7;
+        g.lineWidth = 1;
+        g.beginPath(); g.moveTo(0, size * 0.92);
+        g.quadraticCurveTo(w * 0.1, 0, 0, -size * 0.9); g.stroke();
+        return { img: img, pad: pad };
+      }
+
       function makeLeaf(y) {
-        const [c1, c2] = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const [c1, c2] = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        const size = 10 + Math.random() * 16;
+        const widthRatio = 0.38 + Math.random() * 0.22;
         return {
           x: Math.random() * canvas.width,
           y: y != null ? y : Math.random() * canvas.height,
-          size: 10 + Math.random() * 16,
+          size: size,
           angle: Math.random() * Math.PI * 2,
           spin: (Math.random() - 0.5) * 0.03,
           vx: (Math.random() - 0.5) * 0.4,
           vy: (0.4 + Math.random() * 0.8) * 0.45,
           sway: Math.random() * Math.PI * 2,
           swaySpeed: 0.008 + Math.random() * 0.018,
-          color: c1, color2: c2,
-          width: 0.38 + Math.random() * 0.22,
-          alpha: 0.35 + Math.random() * 0.4
+          alpha: 0.35 + Math.random() * 0.4,
+          sprite: makeSprite(c1, c2, size, widthRatio)
         };
       }
       for (let i = 0; i < COUNT; i++) leaves.push(makeLeaf());
@@ -162,28 +212,6 @@
         const t = e.touches[0];
         mouse.x = t.clientX; mouse.y = t.clientY; mouse.vx = 8; mouse.vy = -3;
       }, { passive: true });
-
-      function drawLeaf(l) {
-        const w = l.size * l.width;
-        ctx.save();
-        ctx.translate(l.x, l.y);
-        ctx.rotate(l.angle);
-        ctx.globalAlpha = l.alpha;
-        ctx.strokeStyle = l.color2;
-        ctx.lineWidth = Math.max(1, l.size * 0.08);
-        ctx.beginPath(); ctx.moveTo(0, l.size); ctx.lineTo(0, l.size * 1.3); ctx.stroke();
-        const grad = ctx.createLinearGradient(0, l.size, 0, -l.size);
-        grad.addColorStop(0, l.color2); grad.addColorStop(1, l.color);
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.moveTo(0, l.size);
-        ctx.bezierCurveTo(-w * 1.1, l.size * 0.5, -w * 0.75, -l.size * 0.4, 0, -l.size);
-        ctx.bezierCurveTo(w * 0.9, -l.size * 0.35, w * 1.05, l.size * 0.45, 0, l.size);
-        ctx.fill();
-        ctx.strokeStyle = l.color2; ctx.globalAlpha = l.alpha * 0.7; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(0, l.size * 0.92);
-        ctx.quadraticCurveTo(w * 0.1, 0, 0, -l.size * 0.9); ctx.stroke();
-        ctx.restore();
-      }
 
       function outOfBounds(l) {
         return l.y > canvas.height + 40 || l.y < -80 || l.x > canvas.width + 40 || l.x < -40;
@@ -208,8 +236,15 @@
           l.x += l.vx + Math.sin(l.sway) * 0.25;
           l.y += l.vy;
           l.angle += l.spin;
-          drawLeaf(l);
+          // Rendu : un simple drawImage (rapide), la feuille est déjà peinte dans son sprite
+          ctx.globalAlpha = l.alpha;
+          ctx.save();
+          ctx.translate(l.x, l.y);
+          ctx.rotate(l.angle);
+          ctx.drawImage(l.sprite.img, -l.sprite.pad, -l.sprite.pad);
+          ctx.restore();
         }
+        ctx.globalAlpha = 1;
         mouse.vx *= 0.8; mouse.vy *= 0.8;
 
         // Feuilles sorties : recyclées tant que la chute continue, sinon éliminées

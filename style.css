@@ -30,6 +30,7 @@ html[data-tod="night"] {
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 html[data-tod="night"] .site-footer { background: #0d120f; }
+html[data-tod="night"] .gate-eyebrow { color: #ffffff; text-shadow: none; }
 
 /* Reset & Base */
 *, *::before, *::after { box-sizing: border-box; }

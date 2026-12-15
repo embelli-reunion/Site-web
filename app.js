@@ -52,12 +52,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // Mode nuit automatique (19h – 7h) : arrière-plan et feuilles s'assombrissent
   initNightMode();
   // Fond de feuilles sur tout le site : très discret, la lecture d'abord
+  const mobile = window.innerWidth < 700 || /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
   attachLeafField(document.getElementById("leaves-bg"), {
-    count: 22, mouseRadius: 80, force: 0.25, fall: 0.35, alphaMin: 0.1, alphaMax: 0.18, swirl: 0.2, listenOnWindow: true
+    count: mobile ? 12 : 22, mouseRadius: 80, force: 0.25, fall: 0.35, alphaMin: 0.1, alphaMax: 0.18, swirl: 0.2, listenOnWindow: true
   });
   // Portail : feuilles un peu plus présentes
   attachLeafField(document.getElementById("portal-canvas"), {
-    count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25
+    count: mobile ? 12 : 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25
   });
   initPortal();
   initNavScrollSpy();
@@ -109,19 +110,20 @@ function attachLeafField(canvas, opts = {}) {
   function spawn(n) {
     for (let i = 0; i < n; i++) {
       const [c1, c2] = palette[Math.floor(Math.random() * palette.length)];
+      const size = 9 + Math.random() * 15;
+      const width = 0.38 + Math.random() * 0.22;
       leaves.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        size: 9 + Math.random() * 15,
+        size: size,
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.03,
         vx: (Math.random() - 0.5) * 0.4,
         vy: (0.4 + Math.random() * 0.8) * o.fall,
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.008 + Math.random() * 0.018,
-        color: c1, color2: c2,
-        width: 0.38 + Math.random() * 0.22,
-        alpha: o.alphaMin + Math.random() * (o.alphaMax - o.alphaMin)
+        alpha: o.alphaMin + Math.random() * (o.alphaMax - o.alphaMin),
+        sprite: makeSprite(c1, c2, size, width)
       });
     }
   }
@@ -154,42 +156,31 @@ function attachLeafField(canvas, opts = {}) {
     }, { passive: true });
   }
 
-  function drawLeaf(l) {
-    const w = l.size * l.width;
-    ctx.save();
-    ctx.translate(l.x, l.y);
-    ctx.rotate(l.angle);
-    ctx.globalAlpha = l.alpha;
-
-    // Pétiole (petite queue)
-    ctx.strokeStyle = l.color2;
-    ctx.lineWidth = Math.max(1, l.size * 0.08);
-    ctx.beginPath();
-    ctx.moveTo(0, l.size);
-    ctx.lineTo(0, l.size * 1.3);
-    ctx.stroke();
-
-    // Limbe asymétrique, pointe vers le haut
-    const grad = ctx.createLinearGradient(0, l.size, 0, -l.size);
-    grad.addColorStop(0, l.color2);
-    grad.addColorStop(1, l.color);
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(0, l.size);
-    ctx.bezierCurveTo(-w * 1.1, l.size * 0.5, -w * 0.75, -l.size * 0.4, 0, -l.size);
-    ctx.bezierCurveTo(w * 0.9, -l.size * 0.35, w * 1.05, l.size * 0.45, 0, l.size);
-    ctx.fill();
-
-    // Nervure centrale
-    ctx.strokeStyle = l.color2;
-    ctx.globalAlpha = l.alpha * 0.7;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, l.size * 0.92);
-    ctx.quadraticCurveTo(w * 0.1, 0, 0, -l.size * 0.9);
-    ctx.stroke();
-
-    ctx.restore();
+  // Chaque feuille est pré-dessinée UNE fois dans un petit canvas (sprite) :
+  // à chaque image, un simple drawImage au lieu de courbes + dégradé recalculés.
+  function makeSprite(color1, color2, size, widthRatio) {
+    const pad = Math.ceil(size * 1.4);
+    const img = document.createElement("canvas");
+    img.width = pad * 2;
+    img.height = pad * 2;
+    const g = img.getContext("2d");
+    g.translate(pad, pad);
+    const w = size * widthRatio;
+    g.strokeStyle = color2;
+    g.lineWidth = Math.max(1, size * 0.08);
+    g.beginPath(); g.moveTo(0, size); g.lineTo(0, size * 1.3); g.stroke();
+    const grad = g.createLinearGradient(0, size, 0, -size);
+    grad.addColorStop(0, color2); grad.addColorStop(1, color1);
+    g.fillStyle = grad;
+    g.beginPath(); g.moveTo(0, size);
+    g.bezierCurveTo(-w * 1.1, size * 0.5, -w * 0.75, -size * 0.4, 0, -size);
+    g.bezierCurveTo(w * 0.9, -size * 0.35, w * 1.05, size * 0.45, 0, size);
+    g.fill();
+    g.globalAlpha = 0.7;
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, size * 0.92);
+    g.quadraticCurveTo(w * 0.1, 0, 0, -size * 0.9); g.stroke();
+    return { img: img, pad: pad };
   }
 
   function tick() {
@@ -216,8 +207,15 @@ function attachLeafField(canvas, opts = {}) {
       if (l.y > canvas.height + 30) { l.y = -30; l.x = Math.random() * canvas.width; l.vy = (0.4 + Math.random() * 0.8) * o.fall; }
       if (l.x > canvas.width + 30) l.x = -30;
       if (l.x < -30) l.x = canvas.width + 30;
-      drawLeaf(l);
+      // Rendu : un simple drawImage (rapide)
+      ctx.globalAlpha = l.alpha;
+      ctx.save();
+      ctx.translate(l.x, l.y);
+      ctx.rotate(l.angle);
+      ctx.drawImage(l.sprite.img, -l.sprite.pad, -l.sprite.pad);
+      ctx.restore();
     });
+    ctx.globalAlpha = 1;
     mouse.vx *= 0.8; mouse.vy *= 0.8;
     requestAnimationFrame(tick);
   }
