@@ -271,7 +271,6 @@ section { scroll-margin-top: 8px; }
 .card.clickable { cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease; }
 .card.clickable:hover { transform: translateY(-4px); border-color: var(--accent); }
 .card-hint { display: inline-block; margin-top: 1rem; color: var(--accent); font-weight: 700; font-size: 0.85rem; }
-.savoir-head { margin-top: 3.5rem; }
 
 /* Encyclopédie */
 .wiki-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }

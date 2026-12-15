@@ -391,7 +391,6 @@ function initNavScrollSpy() {
    3. FILTRES ENCYCLOPÉDIE (avec mention adaptée à l'onglet)
    ========================================================================== */
 const WIKI_NOTES = {
-  all: "Au-delà de la taille, la santé d'un arbre se joue sous nos pieds : un sol vivant aide l'arbre à mieux se défendre face aux nuisibles.",
   fruitiers: "Un fruitier bien aéré laisse passer le soleil : moins d'humidité, moins de parasites, et des fruits plus sains.",
   palmiers: "Une couronne débarrassée de ses palmes sèches et de ses régimes, c'est moins de risques au-dessus de vos têtes.",
   ornementaux: "La taille douce respecte le port naturel : l'arbre garde sa silhouette, sa floraison et sa vigueur.",
@@ -405,17 +404,22 @@ function initEncyclopediaFilters() {
   const tabs = document.querySelectorAll(".wiki-tab");
   const cards = document.querySelectorAll(".wiki-card");
   const note = document.getElementById("wiki-note");
+  const applyFilter = (filter) => {
+    cards.forEach((card) => {
+      card.hidden = card.dataset.category !== filter;
+    });
+    if (note && WIKI_NOTES[filter]) note.textContent = WIKI_NOTES[filter];
+  };
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const filter = tab.dataset.filter;
       tabs.forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
-      cards.forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
-      });
-      if (note && WIKI_NOTES[filter]) note.textContent = WIKI_NOTES[filter];
+      applyFilter(tab.dataset.filter);
     });
   });
+  // Au chargement : seul l'onglet actif est affiché (pas de vue « Tout voir »)
+  const active = document.querySelector(".wiki-tab.active");
+  if (active) applyFilter(active.dataset.filter);
 }
 
 /* ==========================================================================
