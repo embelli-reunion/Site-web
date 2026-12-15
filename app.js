@@ -84,12 +84,18 @@ const DUSK_LEAF_COLORS = [
   ["#7a6b3a", "#55491f"], ["#a3742e", "#7a5520"], ["#5d7a4c", "#3f5c33"],
   ["#8f5a2e", "#6a431f"]
 ];
+const DAWN_LEAF_COLORS = [
+  ["#c98a5a", "#9a5f33"], ["#d9a24a", "#b3812f"], ["#8a5a2e", "#6a431f"],
+  ["#7a6b3a", "#55491f"]
+];
 
-// Crépuscule (18h – 19h) puis nuit (19h – 7h) : le blanc du jour s'adoucit
+// Aube (5h – 5h30, quand le soleil se lève), jour, crépuscule (18h – 19h) puis nuit (19h – 7h)
 function initNightMode() {
-  const h = new Date().getHours();
-  if (h >= 19 || h < 7) document.documentElement.setAttribute("data-tod", "night");
-  else if (h >= 18) document.documentElement.setAttribute("data-tod", "dusk");
+  const now = new Date();
+  const t = now.getHours() + now.getMinutes() / 60;
+  if (t >= 19 || t < 5) document.documentElement.setAttribute("data-tod", "night");
+  else if (t < 5.5) document.documentElement.setAttribute("data-tod", "dawn");
+  else if (t >= 18) document.documentElement.setAttribute("data-tod", "dusk");
 }
 
 function attachLeafField(canvas, opts = {}) {
@@ -98,7 +104,8 @@ function attachLeafField(canvas, opts = {}) {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const night = document.documentElement.getAttribute("data-tod") === "night";
   const dusk = document.documentElement.getAttribute("data-tod") === "dusk";
-  const palette = night ? NIGHT_LEAF_COLORS : dusk ? DUSK_LEAF_COLORS : LEAF_COLORS;
+  const dawn = document.documentElement.getAttribute("data-tod") === "dawn";
+  const palette = night ? NIGHT_LEAF_COLORS : dusk ? DUSK_LEAF_COLORS : dawn ? DAWN_LEAF_COLORS : LEAF_COLORS;
   const o = Object.assign(
     { count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25, listenOnWindow: false, glow: false },
     opts
@@ -120,6 +127,10 @@ function attachLeafField(canvas, opts = {}) {
       glow.push({ type: "fly", fx: Math.random(), fy: 0.2 + Math.random() * 0.7, t: Math.random() * 100, phase: Math.random() * 6.28 });
     }
   }
+  // Aube : un grand halo de soleil qui se lève, bas sur l'horizon
+  if (o.glow && dawn) {
+    glow.push({ type: "lamp", fx: 0.5, fy: 1.02, r: 240, phase: 0, a: 1.8 });
+  }
 
   function drawGlow() {
     if (!glow.length) return;
@@ -129,7 +140,7 @@ function attachLeafField(canvas, opts = {}) {
         const x = g.fx * canvas.width, y = g.fy * canvas.height;
         const flick = 0.75 + 0.25 * Math.sin(t * 2 + g.phase);
         const rad = ctx.createRadialGradient(x, y, 0, x, y, g.r);
-        rad.addColorStop(0, "rgba(255, 196, 120, " + (0.16 * flick).toFixed(3) + ")");
+        rad.addColorStop(0, "rgba(255, 196, 120, " + (0.16 * flick * (g.a || 1)).toFixed(3) + ")");
         rad.addColorStop(1, "rgba(255, 196, 120, 0)");
         ctx.fillStyle = rad;
         ctx.fillRect(x - g.r, y - g.r, g.r * 2, g.r * 2);

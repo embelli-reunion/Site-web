@@ -22,6 +22,13 @@
   --font-body: "Nunito", -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Aube (5h – 5h30, lever du soleil) : teintes rosées, la lumière revient */
+html[data-tod="dawn"] {
+  --bg-page: #f9eae2; --bg-surface: #fff6f0; --bg-alt: #f4e2d8;
+  --text-main: #2e211a; --text-muted: #70564a;
+  --accent: #a3603a; --accent-hover: #834a2a; --accent-soft: #f4dfd3;
+  --border: #e8d2c4;
+}
 /* Crépuscule (18h – 19h) : lumière chaude, le blanc du jour s'adoucit */
 html[data-tod="dusk"] {
   --bg-page: #f9efe1; --bg-surface: #fffaf1; --bg-alt: #f4e7d3;
