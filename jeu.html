@@ -146,19 +146,24 @@
       ];
       const PALETTE = night ? NIGHT_COLORS : DAY_COLORS;
 
-      // Moins de feuilles sur mobile : c'est la clé pour rester fluide
+      // Moins de feuilles, résolution réduite et 30 images/s sur mobile :
+      // la fluidité d'abord, l'œil ne voit quasiment pas la différence.
       const IS_MOBILE = Math.min(innerWidth, innerHeight) < 700 || /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
-      const COUNT = IS_MOBILE ? 30 : 70;
+      const COUNT = IS_MOBILE ? 18 : 70;
+      const RES_SCALE = IS_MOBILE ? 0.55 : 1;   // le canvas interne est plus petit, étiré par le CSS
+      const FRAME_MIN_MS = IS_MOBILE ? 32 : 0;  // plafond à ~30 images/s sur mobile
+      const BLOW_FORCE = IS_MOBILE ? 1.7 : 1.1; // à 30 images/s, on compense le souffle
 
       let leaves = [];
       const mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
 
-      function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+      function resize() {
+        canvas.width = Math.floor(innerWidth * RES_SCALE);
+        canvas.height = Math.floor(innerHeight * RES_SCALE);
+      }
       resize();
       window.addEventListener("resize", resize);
 
-      // Chaque feuille est pré-dessinée UNE fois dans un petit canvas (sprite) :
-      // à chaque image, on ne fait qu'un drawImage au lieu de redessiner courbes + dégradé.
       function makeSprite(color1, color2, size, widthRatio) {
         const pad = Math.ceil(size * 1.4);
         const img = document.createElement("canvas");
@@ -186,7 +191,7 @@
 
       function makeLeaf(y) {
         const [c1, c2] = PALETTE[Math.floor(Math.random() * PALETTE.length)];
-        const size = 10 + Math.random() * 16;
+        const size = IS_MOBILE ? 7 + Math.random() * 11 : 10 + Math.random() * 16;
         const widthRatio = 0.38 + Math.random() * 0.22;
         return {
           x: Math.random() * canvas.width,
@@ -205,12 +210,12 @@
       for (let i = 0; i < COUNT; i++) leaves.push(makeLeaf());
 
       window.addEventListener("mousemove", (e) => {
-        mouse.vx = e.clientX - mouse.x; mouse.vy = e.clientY - mouse.y;
-        mouse.x = e.clientX; mouse.y = e.clientY;
+        mouse.vx = (e.clientX - mouse.x) * RES_SCALE; mouse.vy = (e.clientY - mouse.y) * RES_SCALE;
+        mouse.x = e.clientX * RES_SCALE; mouse.y = e.clientY * RES_SCALE;
       });
       window.addEventListener("touchmove", (e) => {
         const t = e.touches[0];
-        mouse.x = t.clientX; mouse.y = t.clientY; mouse.vx = 8; mouse.vy = -3;
+        mouse.x = t.clientX * RES_SCALE; mouse.y = t.clientY * RES_SCALE; mouse.vx = 8; mouse.vy = -3;
       }, { passive: true });
 
       function outOfBounds(l) {
@@ -218,14 +223,20 @@
       }
 
       let finished = false;
-      function tick() {
+      let lastFrame = 0;
+      function tick(now) {
+        requestAnimationFrame(tick);
+        // Sur mobile : ~30 images/s suffisent et divisent le travail par deux
+        if (FRAME_MIN_MS && now - lastFrame < FRAME_MIN_MS) return;
+        lastFrame = now;
+
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const l of leaves) {
           const dx = l.x - mouse.x, dy = l.y - mouse.y, d = Math.hypot(dx, dy);
           if (d < 130) {
             const f = (130 - d) / 130;
-            l.vx += (dx / Math.max(d, 1)) * f * 1.1 + mouse.vx * f * 0.15;
-            l.vy += (dy / Math.max(d, 1)) * f * 1.1 + mouse.vy * f * 0.15 - f * 0.8;
+            l.vx += (dx / Math.max(d, 1)) * f * BLOW_FORCE + mouse.vx * f * 0.15;
+            l.vy += (dy / Math.max(d, 1)) * f * BLOW_FORCE + mouse.vy * f * 0.15 - f * 0.8;
             l.spin += f * 0.02;
           }
           l.sway += l.swaySpeed;
@@ -261,7 +272,7 @@
         }
         requestAnimationFrame(tick);
       }
-      tick();
+      requestAnimationFrame(tick);
     })();
   </script>
 </body>
