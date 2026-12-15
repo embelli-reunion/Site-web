@@ -67,6 +67,8 @@ h2 { font-size: clamp(1.25rem, 1.9vw, 1.55rem); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 section { scroll-margin-top: 8px; }
+/* Le héros doit garder son bandeau visible quand on clique sur Découvrir */
+#accueil { scroll-margin-top: 74px; }
 
 /* Fond de feuilles sur tout le site */
 #leaves-bg {
@@ -153,6 +155,25 @@ section { scroll-margin-top: 8px; }
 
 /* Hero */
 .hero { padding: 2.2rem 0 4rem; }
+.hero-details { margin: 1.4rem 0 1.8rem; max-width: 560px; }
+
+/* Blocs Zone / Chantiers / Visites */
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+.contact-details > div {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.contact-details strong { font-family: var(--font-heading); color: var(--accent); font-size: 0.95rem; }
+.contact-details span { color: var(--text-muted); font-size: 0.88rem; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: start; gap: 3rem; }
 .eyebrow { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1rem; }
 .hero h1 { margin-bottom: 1.1rem; }
@@ -475,8 +496,28 @@ section { scroll-margin-top: 8px; }
   font-size: 0.92rem;
 }
 .footer-soil { display: block; width: 100%; height: 96px; }
-.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
-.site-footer a { color: #c7e2cf; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.footer-legal { margin: 0; font-size: 0.88rem; color: #cfd8c8; }
+.site-footer a { color: #c7e2cf; font-weight: 700; }
+
+/* Page Mentions légales : accordéons réductibles */
+.legal-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.4rem;
+  margin-bottom: 0.9rem;
+}
+.legal-item summary {
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-main);
+}
+.legal-item summary:hover { color: var(--accent); }
+.legal-item[open] summary { margin-bottom: 0.6rem; }
+.legal-item p { color: var(--text-muted); font-size: 0.93rem; margin: 0.4rem 0; }
+.mentions-page .btn { margin-top: 1rem; }
 
 @media (max-width: 860px) {
   .hero-grid, .partner-box, .gallery-grid, .form-row, .constraints-grid, .portal-cards { grid-template-columns: 1fr; }

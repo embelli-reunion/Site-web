@@ -62,6 +62,11 @@
       <div class="container hero-grid">
         <div class="hero-content reveal">
           <div class="eyebrow">Arboriste grimpeur diplômé • Beauséjour, Sainte-Marie</div>
+          <div class="contact-details hero-details">
+            <div><strong>Zone</strong><span>Saint-Denis • Sainte-Marie • Sainte-Suzanne • Saint-André</span></div>
+            <div><strong>Chantiers</strong><span>9h30 – 15h30</span></div>
+            <div><strong>Visites devis</strong><span>Mercredi &amp; Samedi matin</span></div>
+          </div>
           <h1>Votre professionnel de proximité dans le nord de l'île, à votre écoute.</h1>
           <p class="hero-lead">
             Je suis <strong>Stéphane Heurtin, le fondateur d'Embelli'Réunion</strong>. J'ai souhaité travailler à mon compte pour faire émerger ma vision de l'élagage. Selon moi, il s'agit d'un métier clé dans le paysage réunionnais.
@@ -229,23 +234,6 @@
       </div>
     </section>
 
-    <!-- Engagements -->
-    <section id="engagements" class="section">
-      <div class="container partner-box">
-        <div class="partner-content reveal">
-          <span class="section-tag">Partenariat &amp; Anti-Gaspillage</span>
-          <h2>Valoriser les fruits de vos jardins avec Réseau La Kour</h2>
-          <p>À La Réunion, de nombreux arbres fruitiers produisent bien plus que ce qu'une famille peut consommer, tandis que des fruits finissent au sol.</p>
-          <p>Embelli'Réunion soutient les initiatives locales comme <strong>Réseau La Kour</strong>, qui récupère les fruits des jardins chez les particuliers pour lutter contre le gaspillage alimentaire et la prolifération des mouches des fruits.</p>
-        </div>
-        <div class="partner-highlights">
-          <div class="stat-card reveal"><strong>100 % Batterie</strong><span>Outils silencieux, sans émissions locales</span></div>
-          <div class="stat-card reveal"><strong>Zéro Gaspillage</strong><span>Don de fruits &amp; broyat</span></div>
-          <div class="stat-card reveal"><strong>Proximité Nord</strong><span>Sainte-Marie • Saint-Denis • Sainte-Suzanne</span></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ESTIMER : simulation + formulaire -->
     <section id="estimation" class="section section-alt">
       <div class="container">
@@ -399,20 +387,45 @@
       </g>
     </svg>
     <div class="container footer-grid">
-      <div>
-        <strong>Embelli'Réunion</strong>
-        <p>Stéphane Heurtin — Arboriste grimpeur diplômé<br />Beauséjour, 97438 Sainte-Marie, La Réunion</p>
-      </div>
-      <div>
-        <strong>Contact</strong>
-        <p>Tél / WhatsApp : <a href="tel:+262692333946">0692 333 946</a><br />E-mail : <a href="mailto:embelli.reunion@gmail.com">embelli.reunion@gmail.com</a></p>
-      </div>
-      <div>
-        <strong>Zone &amp; Horaires</strong>
-        <p>Saint-Denis • Sainte-Marie • Sainte-Suzanne • Saint-André<br />Chantiers : 9h30 – 15h30 | Devis : Mercredi &amp; Samedi matin</p>
-      </div>
+      <p class="footer-legal">Embelli'Réunion — Arboriste grimpeur · <a href="#" id="mentions-link">Mentions légales</a></p>
     </div>
   </footer>
+
+  <!-- MENTIONS LÉGALES : s'affiche comme une page à part, la navigation reste visible -->
+  <section id="mentions-legales" class="section mentions-page" hidden>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Mentions légales</span>
+        <h2>Informations légales</h2>
+      </div>
+      <details class="legal-item">
+        <summary>Éditeur du site</summary>
+        <div>
+          <p><strong>Embelli'Réunion</strong> — Stéphane Heurtin, arboriste grimpeur diplômé.<br />
+          Beauséjour, 97438 Sainte-Marie, La Réunion.<br />
+          Contact : <a href="mailto:embelli.reunion@gmail.com">embelli.reunion@gmail.com</a></p>
+          <p>SIRET : à compléter.</p>
+        </div>
+      </details>
+      <details class="legal-item">
+        <summary>Hébergement</summary>
+        <div><p>Site hébergé par <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis) — <a href="https://pages.github.com/" target="_blank" rel="noopener">pages.github.com</a>.</p></div>
+      </details>
+      <details class="legal-item">
+        <summary>Propriété intellectuelle</summary>
+        <div><p>L'ensemble des contenus (textes, logo, illustrations) est la propriété d'Embelli'Réunion, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p></div>
+      </details>
+      <details class="legal-item">
+        <summary>Données personnelles</summary>
+        <div><p>Le site ne dépose aucun cookie et ne stocke aucune donnée sur un serveur : les estimations que vous créez restent dans votre navigateur. Les informations transmises via le formulaire ou par message (WhatsApp, SMS, e-mail) servent uniquement au traitement de votre demande de devis.</p></div>
+      </details>
+      <details class="legal-item">
+        <summary>Version complète</summary>
+        <div><p>La version détaillée des mentions légales est disponible sur <a href="https://sites.google.com/view/embelli-reunion/mentions-l%C3%A9gales" target="_blank" rel="noopener">mon site Google</a>.</p></div>
+      </details>
+      <button type="button" class="btn btn-outline" id="mentions-back">← Retour au site</button>
+    </div>
+  </section>
 
   <!-- Boutons de test des ambiances (à supprimer quand les réglages conviendront) -->
   <div class="tod-tester" id="tod-tester" aria-label="Test des ambiances">

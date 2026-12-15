@@ -57,9 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
   attachLeafField(document.getElementById("leaves-bg"), {
     count: mobile ? 12 : 22, mouseRadius: 80, force: 0.25, fall: 0.35, alphaMin: 0.1, alphaMax: 0.18, swirl: 0.2, listenOnWindow: true, glow: true
   });
-  // Portail : feuilles un peu plus présentes
+  // Portail : feuilles un peu plus présentes, et lumières la nuit
   attachLeafField(document.getElementById("portal-canvas"), {
-    count: mobile ? 12 : 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25
+    count: mobile ? 12 : 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25, glow: true
   });
   initPortal();
   initNavScrollSpy();
@@ -67,7 +67,35 @@ document.addEventListener("DOMContentLoaded", () => {
   initRevealOnScroll();
   initFiches();
   initBookingForm();
+  initMentions();
 });
+
+/* ==========================================================================
+   7. MENTIONS LÉGALES — s'affiche comme une page, navigation conservée
+   ========================================================================== */
+function initMentions() {
+  const page = document.getElementById("mentions-legales");
+  const link = document.getElementById("mentions-link");
+  const back = document.getElementById("mentions-back");
+  const main = document.getElementById("site-main");
+  const footer = document.querySelector(".site-footer");
+  if (!page || !link || !main || !footer) return;
+
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    main.hidden = true;
+    footer.hidden = true;
+    page.hidden = false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+  if (back) {
+    back.addEventListener("click", () => {
+      page.hidden = true;
+      main.hidden = false;
+      footer.hidden = false;
+    });
+  }
+}
 
 /* ==========================================================================
    1. CHAMP DE FEUILLES — formes réalistes (pétiole, limbe asymétrique, nervure)
@@ -163,7 +191,7 @@ function attachLeafField(canvas, opts = {}) {
         const x = g.fx * canvas.width, y = g.fy * canvas.height;
         const flick = 0.75 + 0.25 * Math.sin(t * 2 + g.phase);
         const rad = ctx.createRadialGradient(x, y, 0, x, y, g.r);
-        rad.addColorStop(0, "rgba(255, 196, 120, " + (0.16 * flick * (g.a || 1)).toFixed(3) + ")");
+        rad.addColorStop(0, "rgba(255, 196, 120, " + (0.2 * flick * (g.a || 1)).toFixed(3) + ")");
         rad.addColorStop(1, "rgba(255, 196, 120, 0)");
         ctx.fillStyle = rad;
         ctx.fillRect(x - g.r, y - g.r, g.r * 2, g.r * 2);
