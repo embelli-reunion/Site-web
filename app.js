@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Fond de feuilles sur tout le site : très discret, la lecture d'abord
   const mobile = window.innerWidth < 700 || /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
   attachLeafField(document.getElementById("leaves-bg"), {
-    count: mobile ? 12 : 22, mouseRadius: 80, force: 0.25, fall: 0.35, alphaMin: 0.1, alphaMax: 0.18, swirl: 0.2, listenOnWindow: true
+    count: mobile ? 12 : 22, mouseRadius: 80, force: 0.25, fall: 0.35, alphaMin: 0.1, alphaMax: 0.18, swirl: 0.2, listenOnWindow: true, glow: true
   });
   // Portail : feuilles un peu plus présentes
   attachLeafField(document.getElementById("portal-canvas"), {
@@ -80,10 +80,16 @@ const NIGHT_LEAF_COLORS = [
   ["#8a5a2e", "#6a431f"]
 ];
 
-// Mode nuit automatique : entre 19h et 7h, le site passe en ambiance soirée
+const DUSK_LEAF_COLORS = [
+  ["#7a6b3a", "#55491f"], ["#a3742e", "#7a5520"], ["#5d7a4c", "#3f5c33"],
+  ["#8f5a2e", "#6a431f"]
+];
+
+// Crépuscule (18h – 19h) puis nuit (19h – 7h) : le blanc du jour s'adoucit
 function initNightMode() {
   const h = new Date().getHours();
   if (h >= 19 || h < 7) document.documentElement.setAttribute("data-tod", "night");
+  else if (h >= 18) document.documentElement.setAttribute("data-tod", "dusk");
 }
 
 function attachLeafField(canvas, opts = {}) {
@@ -91,14 +97,61 @@ function attachLeafField(canvas, opts = {}) {
   // Accessibilité : pas d'animation si l'utilisateur préfère réduire les mouvements
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const night = document.documentElement.getAttribute("data-tod") === "night";
-  const palette = night ? NIGHT_LEAF_COLORS : LEAF_COLORS;
+  const dusk = document.documentElement.getAttribute("data-tod") === "dusk";
+  const palette = night ? NIGHT_LEAF_COLORS : dusk ? DUSK_LEAF_COLORS : LEAF_COLORS;
   const o = Object.assign(
-    { count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25, listenOnWindow: false },
+    { count: 18, mouseRadius: 90, force: 0.7, fall: 0.45, alphaMin: 0.22, alphaMax: 0.4, swirl: 0.25, listenOnWindow: false, glow: false },
     opts
   );
   const ctx = canvas.getContext("2d");
   let leaves = [];
   const mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
+
+  // Nuit : 3 halos de lampadaires, étoiles scintillantes et quelques lucioles
+  const glow = [];
+  if (o.glow && night) {
+    [[0.18, 0.75], [0.52, 0.4], [0.85, 0.7]].forEach(([fx, fy]) => {
+      glow.push({ type: "lamp", fx: fx, fy: fy, r: 110 + Math.random() * 60, phase: Math.random() * 6.28 });
+    });
+    for (let i = 0; i < 36; i++) {
+      glow.push({ type: "star", fx: Math.random(), fy: Math.random() * 0.9, size: 0.8 + Math.random() * 1.2, phase: Math.random() * 6.28, speed: 0.5 + Math.random() });
+    }
+    for (let i = 0; i < 6; i++) {
+      glow.push({ type: "fly", fx: Math.random(), fy: 0.2 + Math.random() * 0.7, t: Math.random() * 100, phase: Math.random() * 6.28 });
+    }
+  }
+
+  function drawGlow() {
+    if (!glow.length) return;
+    const t = performance.now() / 1000;
+    for (const g of glow) {
+      if (g.type === "lamp") {
+        const x = g.fx * canvas.width, y = g.fy * canvas.height;
+        const flick = 0.75 + 0.25 * Math.sin(t * 2 + g.phase);
+        const rad = ctx.createRadialGradient(x, y, 0, x, y, g.r);
+        rad.addColorStop(0, "rgba(255, 196, 120, " + (0.16 * flick).toFixed(3) + ")");
+        rad.addColorStop(1, "rgba(255, 196, 120, 0)");
+        ctx.fillStyle = rad;
+        ctx.fillRect(x - g.r, y - g.r, g.r * 2, g.r * 2);
+      } else if (g.type === "star") {
+        ctx.globalAlpha = 0.08 + 0.25 * (0.5 + 0.5 * Math.sin(t * g.speed + g.phase));
+        ctx.fillStyle = "#cfe0ff";
+        ctx.beginPath();
+        ctx.arc(g.fx * canvas.width, g.fy * canvas.height, g.size, 0, 6.28);
+        ctx.fill();
+      } else {
+        g.t += 0.004;
+        const x = (g.fx + 0.08 * Math.sin(g.t + g.phase)) * canvas.width;
+        const y = (g.fy + 0.1 * Math.cos(g.t * 0.8 + g.phase)) * canvas.height;
+        ctx.globalAlpha = 0.15 + 0.6 * Math.max(0, Math.sin(t * 1.5 + g.phase));
+        ctx.fillStyle = "#ffd27a";
+        ctx.beginPath();
+        ctx.arc(x, y, 1.6, 0, 6.28);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
 
   function resize() {
     canvas.width = canvas.clientWidth || window.innerWidth;
@@ -185,6 +238,7 @@ function attachLeafField(canvas, opts = {}) {
 
   function tick() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawGlow();
     leaves.forEach((l) => {
       const dx = l.x - mouse.x;
       const dy = l.y - mouse.y;

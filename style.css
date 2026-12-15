@@ -22,14 +22,22 @@
   --font-body: "Nunito", -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-html[data-tod="night"] {
-  --bg-page: #131a15; --bg-surface: #1c251f; --bg-alt: #18211b;
-  --text-main: #e8ede9; --text-muted: #a5b3a8;
-  --accent: #7fbf9a; --accent-hover: #95cfae; --accent-soft: #22322a;
-  --border: #2c3a31;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+/* Crépuscule (18h – 19h) : lumière chaude, le blanc du jour s'adoucit */
+html[data-tod="dusk"] {
+  --bg-page: #f9efe1; --bg-surface: #fffaf1; --bg-alt: #f4e7d3;
+  --text-main: #2b2114; --text-muted: #6d5c46;
+  --accent: #8a5a2e; --accent-hover: #6f471f; --accent-soft: #f2e2c9;
+  --border: #e5d5bd;
 }
-html[data-tod="night"] .site-footer { background: #0d120f; }
+/* Nuit (19h – 7h) : bleu doux, halos de lumière chaude et lucioles dessinés sur le fond */
+html[data-tod="night"] {
+  --bg-page: #1a2431; --bg-surface: #223040; --bg-alt: #1e2b3a;
+  --text-main: #e6edf4; --text-muted: #9db1c4;
+  --accent: #82c49c; --accent-hover: #97d1ad; --accent-soft: #2a3a4a;
+  --border: #354656;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+html[data-tod="night"] .site-footer { background: #131c27; }
 html[data-tod="night"] .gate-eyebrow { color: #ffffff; text-shadow: none; }
 
 /* Reset & Base */
@@ -51,7 +59,7 @@ h1 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
 h2 { font-size: clamp(1.25rem, 1.9vw, 1.55rem); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-section { scroll-margin-top: 90px; }
+section { scroll-margin-top: 68px; }
 
 /* Fond de feuilles sur tout le site */
 #leaves-bg {
