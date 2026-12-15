@@ -66,7 +66,7 @@ h1 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
 h2 { font-size: clamp(1.25rem, 1.9vw, 1.55rem); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-section { scroll-margin-top: 68px; }
+section { scroll-margin-top: 8px; }
 
 /* Fond de feuilles sur tout le site */
 #leaves-bg {
@@ -494,6 +494,39 @@ section { scroll-margin-top: 68px; }
   .portal-inner { padding-top: 8vh; }
   .species-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
   .step-body { padding-left: 0; }
+}
+
+/* Boutons de test des ambiances */
+.tod-tester {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  z-index: 200;
+  display: flex;
+  gap: 0.2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem;
+  box-shadow: var(--shadow);
+  opacity: 0.85;
+}
+.tod-tester button {
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tod-tester button:hover { color: var(--text-main); }
+.tod-tester button.active { background: var(--accent); color: #ffffff; }
+
+@media (max-width: 860px) {
+  .tod-tester { bottom: auto; top: 3.6rem; right: 0.6rem; flex-direction: column; padding: 0.3rem; }
 }
 
 /* Respect des préférences de réduction d'animations */

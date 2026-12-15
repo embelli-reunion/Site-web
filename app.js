@@ -49,8 +49,9 @@ const HEURISTIC_VOLUME = { "h<5": 2, "h5-10": 5, "h10-15": 9, "h>15": 14 };
 const HEURISTIC_DIAM = { "d<30": 0.7, "d30-60": 1, "d60-100": 1.3, "d>100": 1.6 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Mode nuit automatique (19h – 7h) : arrière-plan et feuilles s'assombrissent
+  // Crépuscule / nuit / aube (ou choix manuel de test)
   initNightMode();
+  initTodTester();
   // Fond de feuilles sur tout le site : très discret, la lecture d'abord
   const mobile = window.innerWidth < 700 || /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
   attachLeafField(document.getElementById("leaves-bg"), {
@@ -90,12 +91,34 @@ const DAWN_LEAF_COLORS = [
 ];
 
 // Aube (5h – 5h30, quand le soleil se lève), jour, crépuscule (18h – 19h) puis nuit (19h – 7h)
+// Un choix manuel (boutons de test) est mémorisé dans la session et prime sur l'horloge
 function initNightMode() {
+  const override = sessionStorage.getItem("embelli_tod");
+  if (override) {
+    document.documentElement.setAttribute("data-tod", override);
+    return;
+  }
   const now = new Date();
   const t = now.getHours() + now.getMinutes() / 60;
   if (t >= 19 || t < 5) document.documentElement.setAttribute("data-tod", "night");
   else if (t < 5.5) document.documentElement.setAttribute("data-tod", "dawn");
   else if (t >= 18) document.documentElement.setAttribute("data-tod", "dusk");
+}
+
+// Petits boutons de test des ambiances (en bas à droite)
+function initTodTester() {
+  const tester = document.getElementById("tod-tester");
+  if (!tester) return;
+  const current = document.documentElement.getAttribute("data-tod") || "day";
+  tester.querySelectorAll("button").forEach((btn) => {
+    const value = btn.dataset.todSet;
+    btn.classList.toggle("active", value === current);
+    btn.addEventListener("click", () => {
+      if (value === "auto") sessionStorage.removeItem("embelli_tod");
+      else sessionStorage.setItem("embelli_tod", value);
+      location.reload();
+    });
+  });
 }
 
 function attachLeafField(canvas, opts = {}) {
